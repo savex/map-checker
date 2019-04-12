@@ -83,7 +83,7 @@ def config_check_entrypoint():
     )
     pkg_report_parser.add_argument(
         '--full',
-        metavar='packages_html_filename',
+        action="store_true", default=False,
         help="HTML report will have all of the packages, not just errors"
     )
     pkg_report_parser.add_argument(
