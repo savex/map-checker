@@ -159,8 +159,8 @@ class HTMLModelCompare(_TMPLBase):
 
     def _extend_data(self, data):
         # move names into separate place
-        data["names"] = data["rc_diffs"].pop("diff_names")
-        data["tabs"] = data.pop("rc_diffs")
+        data["names"] = data["diffs"].pop("diff_names")
+        data["tabs"] = data.pop("diffs")
         
         # counters - mdl_diff
         for _tab in data["tabs"].keys():

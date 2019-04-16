@@ -39,9 +39,8 @@ def do_list(args):
 
 
 def do_diff(args):
-    logger_cli.info("# Reclass comparer (HTML report: '{}'".format(args.file))
+    logger_cli.info("# Reclass comparer (HTML report)")
     _filename = args_utils.get_arg(args, 'html')
-
     # checking folder params
     _model1 = args_utils.get_path_arg(args.model1)
     _model2 = args_utils.get_path_arg(args.model2)

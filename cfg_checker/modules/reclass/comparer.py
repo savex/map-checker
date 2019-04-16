@@ -57,7 +57,7 @@ class ModelComparer(object):
         try:
             _size = 0
             with open(fname, 'r') as f:
-                _yaml = yaml.load(f)
+                _yaml = yaml.load(f, Loader=yaml.FullLoader)
                 _size = f.tell()
             # TODO: do smth with the data
             if not _yaml:
