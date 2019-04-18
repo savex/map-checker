@@ -1,7 +1,7 @@
 import glob
 import os
 
-from setuptools import setup, find_packages
+from setuptools import find_packages, setup
 
 here = os.path.abspath(os.path.dirname(__file__))
 README = open(os.path.join(here, 'README.md')).read()
@@ -9,7 +9,7 @@ README = open(os.path.join(here, 'README.md')).read()
 DATA = [
     ('etc', [f for f in glob.glob(os.path.join('etc', '*'))]),
     ('templates', [f for f in glob.glob(os.path.join('templates', '*'))]),
-#    ('res', [f for f in glob.glob(os.path.join('res', '*'))])
+    # ('res', [f for f in glob.glob(os.path.join('res', '*'))])
 ]
 
 dependencies = [

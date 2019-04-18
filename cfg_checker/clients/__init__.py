@@ -1,5 +1,5 @@
-from cfg_checker.common.salt_utils import SaltRemote
 from cfg_checker.common import logger
+from cfg_checker.common.salt_utils import SaltRemote
 
 # instance of the salt client
 salt = None

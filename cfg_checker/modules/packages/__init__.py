@@ -1,6 +1,6 @@
-import checker
-
 from cfg_checker.helpers import args_utils
+
+import checker
 
 
 def do_report(args):

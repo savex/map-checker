@@ -1,12 +1,13 @@
 import abc
-import jinja2
 import os
-import six
 import time
 
 from cfg_checker.common import const
-from cfg_checker.common import logger, logger_cli
-from cfg_checker.helpers.console_utils import Progress
+from cfg_checker.common import logger_cli
+
+import jinja2
+
+import six
 
 pkg_dir = os.path.dirname(__file__)
 pkg_dir = os.path.join(pkg_dir, os.pardir, os.pardir)
@@ -161,7 +162,7 @@ class HTMLModelCompare(_TMPLBase):
         # move names into separate place
         data["names"] = data["diffs"].pop("diff_names")
         data["tabs"] = data.pop("diffs")
-        
+
         # counters - mdl_diff
         for _tab in data["tabs"].keys():
             data['counters'][_tab] = len(data["tabs"][_tab]["diffs"].keys())

@@ -1,4 +1,3 @@
-from time import sleep
 import sys
 
 
@@ -9,7 +8,7 @@ class Progress(object):
         self.bar_size = bar_size
 
     def write_progress(self, index, note=''):
-        #calc index and percent values
+        # calc index and percent values
         _percent = (100 * index) / self.total
         _index = (self.bar_size * index) / self.total
         # clear the line
@@ -24,7 +23,7 @@ class Progress(object):
             note
         ))
         sys.stdout.flush()
-    
+
     @staticmethod
     def newline():
         sys.stdout.write('\n')
