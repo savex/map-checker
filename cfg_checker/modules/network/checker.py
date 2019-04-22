@@ -312,18 +312,18 @@ class NetworkChecker(SaltNodes):
                                 if_mtu=_host['mtu']
                             )
 
-                        _text = "{0:25}: {1:19} {2:5}{3:10} {4:4}{5:10} {6} "
-                        "/ {7} / {8}".format(
-                            _name,
-                            _ip_str,
-                            _host['mtu'],
-                            str(_rc_mtu) if _rc_mtu else "(No!)",
-                            _host['state'],
-                            _enabled,
-                            _gate,
-                            _d_gate_str,
-                            _r_gate
-                        )
+                        _text = "{0:25} {1:19} {2:5}{3:10} {4:4}{5:10} " \
+                                "{6} / {7} / {8}".format(
+                                    _name,
+                                    _ip_str,
+                                    _host['mtu'],
+                                    str(_rc_mtu) if _rc_mtu else "(No!)",
+                                    _host['state'],
+                                    _enabled,
+                                    _gate,
+                                    _d_gate_str,
+                                    _r_gate
+                                )
                         logger_cli.info(
                             "    {0:17} {1}".format(
                                 hostname.split('.')[0],
