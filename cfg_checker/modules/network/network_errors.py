@@ -13,6 +13,8 @@ class NetworkErrors(ErrorIndex):
     NET_DUPLICATE_IF = next(_c)
     NET_SUBNET_INTERSECT = next(_c)
     NET_MASK_MISMATCH = next(_c)
+    NET_NODE_NON_RESPONSIVE = next(_c)
+    NET_NODE_UNEXPECTED_IF = next(_c)
 
     def __init__(self):
         super(NetworkErrors, self).__init__("NET")
@@ -36,6 +38,14 @@ class NetworkErrors(ErrorIndex):
         self.add_error_type(
             self.NET_MASK_MISMATCH,
             "IFs mask settings for the same subnet is not the same"
+        )
+        self.add_error_type(
+            self.NET_NODE_NON_RESPONSIVE,
+            "Node failed to respond on at least one non-ping salt call"
+        )
+        self.add_error_type(
+            self.NET_NODE_UNEXPECTED_IF,
+            "Node has unexpected IF with mapped IP"
         )
 
 
