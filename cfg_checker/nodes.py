@@ -2,8 +2,9 @@ import os
 from copy import deepcopy
 
 from cfg_checker.common import config, const
-from cfg_checker.common import logger, logger_cli, pkg_dir
+from cfg_checker.common import logger, logger_cli
 from cfg_checker.common import salt_utils, utils
+from cfg_checker.common.settings import pkg_dir
 
 node_tmpl = {
     'role': '',
