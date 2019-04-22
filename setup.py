@@ -17,7 +17,8 @@ dependencies = [
     'pyyaml',
     'jinja2',
     'requests',
-    'ipaddress'
+    'ipaddress',
+    'configparser'
 ]
 
 entry_points = {

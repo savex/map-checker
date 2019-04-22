@@ -16,8 +16,13 @@ def do_check(args):
     netChecker = _prepare_check()
     netChecker.print_network_report()
 
+    # save what was collected
+    netChecker.errors.save_iteration_data()
+
+    # print a report
     netChecker.print_summary()
 
+    # if set, print details
     if args.detailed:
         netChecker.print_error_details()
 
