@@ -1,7 +1,8 @@
 import csv
 import os
 
-from cfg_checker.common import config, const, logger_cli, pkg_dir
+from cfg_checker.common import config, const, logger_cli
+from cfg_checker.common.settings import pkg_dir
 
 
 class PkgVersions(object):

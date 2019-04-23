@@ -1,6 +1,14 @@
+import argparse
 import os
+import sys
 
 from cfg_checker.common.exception import ConfigException
+
+
+class MyParser(argparse.ArgumentParser):
+    def error(self, message):
+        sys.stderr.write('Error: {0}\n\n'.format(message))
+        self.print_help()
 
 
 def get_arg(args, str_arg):

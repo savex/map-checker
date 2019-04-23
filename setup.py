@@ -23,10 +23,10 @@ dependencies = [
 
 entry_points = {
     "console_scripts": [
-        "mcp-checker = cfg_checker.cfg_check:cli_main",
-        "package-report = cfg_checker.cli.package",
-        "network-check = cfg_checker.cli.network",
-        "reclass-compare = cfg_checker.cli.reclass"
+        "mcp-checker = cfg_checker.cfg_check:config_check_entrypoint",
+        "mcp-checker-package = cfg_checker.cli.package:cli_package",
+        "mcp-checker-network = cfg_checker.cli.network:cli_network",
+        "mcp-checker-reclass = cfg_checker.cli.reclass:cli_reclass"
     ]
 }
 
