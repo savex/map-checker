@@ -15,6 +15,7 @@ class NetworkErrors(ErrorIndex):
     NET_MASK_MISMATCH = next(_c)
     NET_NODE_NON_RESPONSIVE = next(_c)
     NET_NODE_UNEXPECTED_IF = next(_c)
+    NET_NO_RUNTIME_NETWORK = next(_c)
 
     def __init__(self):
         super(NetworkErrors, self).__init__("NET")
@@ -46,6 +47,10 @@ class NetworkErrors(ErrorIndex):
         self.add_error_type(
             self.NET_NODE_UNEXPECTED_IF,
             "Node has unexpected IF with mapped IP"
+        )
+        self.add_error_type(
+            self.NET_NO_RUNTIME_NETWORK,
+            "Reclass network not found in Runtime"
         )
 
 

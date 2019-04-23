@@ -19,7 +19,7 @@ def get_arg(args, str_arg):
         _c = args.command if hasattr(args, 'command') else ''
         _t = args.type if hasattr(args, 'type') else ''
         raise ConfigException(
-            "Argument '{}' not found executing: mcp_check {} {}".format(
+            "Argument '{}' not found executing: mcp-check {} {}".format(
                 str_arg,
                 _c,
                 _t
