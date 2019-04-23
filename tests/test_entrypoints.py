@@ -27,7 +27,7 @@ class TestEntrypoints(CfgCheckerTestBase):
         )
 
     def test_entry_packages(self):
-        _module_name = 'cfg_checker.cli.package'
+        _module_name = 'cfg_checker.cli.packages'
         with self.redirect_output():
             _msg, _m = self._safe_import_module(_module_name)
 
@@ -42,7 +42,7 @@ class TestEntrypoints(CfgCheckerTestBase):
 
         with self.redirect_output():
             with self.assertRaises(SystemExit) as ep:
-                _m.cli.package.cli_package()
+                _m.cli.packages.entrypoint()
 
         self.assertEqual(
             ep.exception.code,
@@ -66,7 +66,7 @@ class TestEntrypoints(CfgCheckerTestBase):
 
         with self.redirect_output():
             with self.assertRaises(SystemExit) as ep:
-                _m.cli.network.cli_network()
+                _m.cli.network.entrypoint()
 
         self.assertEqual(
             ep.exception.code,
@@ -90,7 +90,7 @@ class TestEntrypoints(CfgCheckerTestBase):
 
         with self.redirect_output():
             with self.assertRaises(SystemExit) as ep:
-                _m.cli.reclass.cli_reclass()
+                _m.cli.reclass.entrypoint()
 
         self.assertEqual(
             ep.exception.code,
