@@ -82,3 +82,14 @@ def get_file_info_fd(fd, time_format=_default_time_format):
     }
 
     return _dict
+
+
+def get_gzipped_file(url):
+    # imports
+    from io import BytesIO
+    from requests import get
+    import gzip
+    # download a file
+    _bytes = BytesIO(get(url).content)
+    with gzip.GzipFile(fileobj=_bytes) as gz:
+        return gz.read()

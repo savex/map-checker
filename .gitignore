@@ -12,10 +12,15 @@ __pycache__/
 # project specific
 .cfgerrors
 .vscode/*
+cProfilerData/*
 etc/*.list
 *.env
 # generated HTML files
 *.html
+# tgz files
+*.tgz
+# zip files
+*.zip
 
 
 # Distribution / packaging

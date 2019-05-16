@@ -65,3 +65,23 @@ all_roles_map = {
     "rgw": "storage_rados",
     "unk": "uknown"
 }
+
+ubuntu_releases = ["trusty", "xenial", "ubuntu"]
+all_arch = ["amd64"]
+repo_types = {
+    "main": "Officially supported software",
+    "restricted": "Supported software that is not "
+                  "available under a completely free license",
+    "universe": "Community maintained software, "
+                "i.e. not officially supported software",
+    "multiverse": "Software that is not free",
+    "contrib": "Free software, but is dependent to non-free software",
+    "uknown": "No specific description available"
+}
+
+_repos_info_archive = "repo.info.tgz"
+_repos_versions_archive = "repo.versions.tgz"
+_pkg_desc_archive = "pkg.descriptions.tgz"
+
+_repos_index_filename = "repoindex.json"
+_repos_versions_filename = "versions.json"

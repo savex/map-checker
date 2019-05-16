@@ -93,7 +93,7 @@ class CloudPackageChecker(object):
                 _eo += _val['results'].keys().count(const.VERSION_ERR)
                 _do += _val['results'].keys().count(const.VERSION_DOWN)
 
-        _progress.newline()
+        _progress.end()
 
         _data['errors'] = {
             'mirantis': _ec,
@@ -239,7 +239,7 @@ class CloudPackageChecker(object):
                 }
 
         self._packages = _all_packages
-        _progress.newline()
+        _progress.end()
 
     def create_report(self, filename, rtype, full=None):
         """

@@ -160,7 +160,7 @@ class NetworkPinger(object):
             # Parse results back in place
             src_data["targets"] = _result
 
-        _progress.newline()
+        _progress.end()
 
         if self.detailed_summary:
             logger_cli.info("\n{:=^8s}".format("PASS"))
