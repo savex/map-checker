@@ -84,4 +84,6 @@ _repos_versions_archive = "repo.versions.tgz"
 _pkg_desc_archive = "pkg.descriptions.tgz"
 
 _repos_index_filename = "repoindex.json"
-_repos_versions_filename = "versions.json"
+_mainteiners_index_filename = "mainteiners.json"
+_mirantis_versions_filename = "mirantis_v.json"
+_other_versions_filename = "other_v.json"
