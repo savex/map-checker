@@ -44,10 +44,18 @@ def config_check_entrypoint():
 
     # parse arguments
     try:
-        args = parser.parse_args()
+        args, unknown = parser.parse_known_args()
     except TypeError:
         logger_cli.info("\n# Please, check arguments")
         sys.exit(0)
+
+    if unknown:
+        logger_cli.error(
+            "# Unexpected arguments: {}".format(
+                ", ".join(["'{}'".format(a) for a in unknown])
+            )
+        )
+        sys.exit(1)
 
     # Pass externally configured values
     config.ssh_uses_sudo = args.sudo

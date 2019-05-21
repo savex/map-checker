@@ -39,6 +39,7 @@ class Progress(object):
         sys.stdout.write('\r')
         sys.stdout.write(' '*self._strsize)
         sys.stdout.write('\r')
+        sys.stdout.flush()
 
     def end(self):
         self._note_size = 0

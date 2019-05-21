@@ -30,7 +30,7 @@ def get_sorted_keys(td):
         return sorted(
             td.keys(),
             key=lambda k: (
-                td[k]['desc']['component'],
+                td[k]['desc']['section'],
                 td[k]['desc']['app'],
                 k
             )
@@ -76,6 +76,28 @@ def make_status_label(sts):
 
 def make_status_class(sts):
     return const.all_statuses[sts]
+
+
+def make_repo_info(repos):
+    _text = ""
+    for r in repos:
+        # tag
+        _text += r['tag'] + ": "
+        # repo header
+        _text += " ".join([
+            r['subset'],
+            r['release'],
+            r['ubuntu-release'],
+            r['type'],
+            r['arch']
+        ]) + ", "
+        # maintainer w/o email
+        _m = r['maintainer'][:r['maintainer'].find('<')-1]
+        _m_ascii = _m.encode('ascii', errors="xmlcharrefreplace")
+        _text += _m_ascii
+        # newline
+        _text += "<br />"
+    return _text
 
 
 @six.add_metaclass(abc.ABCMeta)
@@ -126,6 +148,7 @@ class _TMPLBase(_Base):
         self.jinja2_env.filters['make_status_class'] = make_status_class
         self.jinja2_env.filters['make_action_label'] = make_action_label
         self.jinja2_env.filters['make_action_class'] = make_action_class
+        self.jinja2_env.filters['make_repo_info'] = make_repo_info
 
         # render!
         logger_cli.info("-> Using template: {}".format(self.tmpl))

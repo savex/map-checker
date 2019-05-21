@@ -157,7 +157,7 @@
 {% macro render_package(pkg_name, dat, status_shown, action_shown, id_label) %}
         <tr onclick="toggleClassByID('{{ id_label }}_{{ pkg_name }}_{{ status_shown }}_{{ action_shown }}')" id="{{ id_label }}_{{ pkg_name }}_{{ status_shown }}_{{ action_shown }}_button">
             <td class="repo">{{ dat['desc']['repo'] }}</td>
-            <td class="component">{{ dat['desc']['component'] }}</td>
+            <td class="component">{{ dat['desc']['section'] }}</td>
             <td class="app">{{ dat['desc']['app'] }}</td>
             <td class="package_name">{{ pkg_name }}</td>
             <td class="status_container" colspan="3">
@@ -192,7 +192,12 @@
                 </div>
             </td>
             <td class="candidate">{{ nd['c'].version }}</td>
-            <td class="release">{{ dat['r'].version }}</td>
+            <td class="release">
+                <div class="tooltip">
+                    {{ dat['r'].version }}
+                    <pre class="repoinfotext">{{ dat['repos'] | make_repo_info }}</pre>
+                </div>
+            </td>
         </tr>
         {% endfor %}
         {% endfor %}
