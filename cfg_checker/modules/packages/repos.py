@@ -736,12 +736,7 @@ class RepoManager(object):
 
     def _build_action(self, url, tags):
         for t in tags:
-            logger_cli.info(
-                "# Building repo info for '{}/{}'".format(
-                    url,
-                    t
-                )
-            )
+            logger_cli.info("# Building repo info for '{}'".format(t))
             self.build_repos(url, tag=t)
 
     def get_available_tags(self, tag=None):
@@ -773,19 +768,27 @@ class RepoManager(object):
         # See if this is a list action
         if action == "list":
             _all = ReposInfo().list_tags()
-            # Print pretty list and exit
-            logger_cli.info("# Tags available at '{}':".format(url))
-            for t in _all:
-                _ri = self._repo_index
-                _isparsed = any(
-                    [k for k, v in _ri.iteritems() if v['props']['tag'] == t]
-                )
-                if _isparsed:
-                    logger_cli.info(get_tag_label(t, parsed=True))
-                else:
-                    logger_cli.info(get_tag_label(t))
+            if _all:
+                # Print pretty list and exit
+                logger_cli.info("# Tags available at '{}':".format(url))
+                for t in _all:
+                    _ri = self._repo_index
+                    _isparsed = any(
+                        [k for k, v in _ri.iteritems()
+                         if v['props']['tag'] == t]
+                    )
+                    if _isparsed:
+                        logger_cli.info(get_tag_label(t, parsed=True))
+                    else:
+                        logger_cli.info(get_tag_label(t))
+            else:
+                logger_cli.info("# Not tags parsed yet for '{}':".format(url))
+
             # exit
             return
+
+        if action == "build":
+            self._build_action(url, [tag])
 
         # Populate action tags
         _action_tags = self.get_available_tags(tag)
@@ -802,9 +805,7 @@ class RepoManager(object):
                 )
             )
         # Execute actions
-        if action == "build":
-            self._build_action(url, _action_tags)
-        elif action == "fetch":
+        if action == "fetch":
             for t in _action_tags:
                 self.fetch_versions(t, descriptions=descriptions, apps=apps)
 
