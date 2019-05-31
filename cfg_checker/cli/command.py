@@ -32,7 +32,10 @@ for _imp, modName, isMod in pkgutil.iter_modules(_m.__path__, mods_prefix):
 
 def execute_command(args, command):
     # Validate the commands
-    # check command
+    # check commands
+    if not hasattr(args, 'type') or not args.type:
+        logger_cli.info("\n# Please, type a command listed above")
+        return 0
     _type = args.type.replace("-", "_") if "-" in args.type else args.type
     if command not in commands:
         logger_cli.info("\n# Please, type a command listed above")
