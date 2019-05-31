@@ -11,14 +11,13 @@ from versions import DebianVersion, PkgVersions, VersionCmpResult
 
 
 class CloudPackageChecker(object):
-    rm = RepoManager()
-
     def __init__(self):
         # Init salt master info
         if not salt_master.nodes:
             salt_master.nodes = salt_master.get_nodes()
 
         # check that this env tag is present in Manager
+        self.rm = RepoManager()
         _tags = self.rm.get_available_tags(tag=salt_master.mcp_release)
         if not _tags:
             logger_cli.warning(
