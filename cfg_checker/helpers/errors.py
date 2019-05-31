@@ -37,16 +37,7 @@ class ErrorIndex(object):
             self._conf_filename
         )
 
-        if not os.path.exists(_folder):
-            # it is not exists, create it
-            os.mkdir(_folder)
-            logger_cli.debug(
-                "... error logs folder '{}' created".format(_folder)
-            )
-        else:
-            logger_cli.debug(
-                "... error logs folder is at '{}'".format(_folder)
-            )
+        logger_cli.debug(fu.ensure_folder_exists(_folder))
         if not os.path.exists(self._conf_filename):
             # put file with init values
             self.conf = ConfigFile(self._area_code.lower())
