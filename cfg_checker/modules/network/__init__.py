@@ -125,8 +125,13 @@ def do_list(args):
     # Should generate network map to console or HTML
     _map = mapper.NetworkMapper()
     reclass = _map.map_network(_map.RECLASS)
+    runtime = _map.map_network(_map.RUNTIME)
+
     _s = [str(_n) for _n in reclass.keys()]
-    logger_cli.info("# Reclass networks list")
+    logger_cli.info("\n# Reclass networks list")
+    logger_cli.info("\n".join(_s))
+    _s = [str(_n) for _n in runtime.keys()]
+    logger_cli.info("\n# Runtime networks list")
     logger_cli.info("\n".join(_s))
 
     return
@@ -141,10 +146,23 @@ def do_ping(args):
     _cidr = args_utils.get_arg(args, "cidr")
     _pinger = pinger.NetworkPinger(mtu=args.mtu, detailed=args.detailed)
 
-    # TODO: Simple ping based on parameters
-    _pinger.ping_nodes(_cidr)
+    _ret = _pinger.ping_nodes(_cidr)
 
-    return
+    if _ret < 0:
+        # no need to save the iterations and summary
+        return
+    else:
+        # save what was collected
+        _pinger.errors.save_iteration_data()
+
+        # print a report
+        _pinger.print_summary()
+
+        # if set, print details
+        if args.detailed:
+            _pinger.print_error_details()
+
+        return
 
 
 def do_trace(args):

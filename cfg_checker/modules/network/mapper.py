@@ -100,7 +100,7 @@ class NetworkMapper(object):
             # get the reclass value
             _pillar = salt_master.nodes[node]['pillars']['linux']['network']
             # we should be ready if there is no interface in reclass for a node
-            # for example on APT nohde
+            # for example on APT node
             if 'interface' in _pillar:
                 _pillar = _pillar['interface']
             else:
@@ -110,6 +110,8 @@ class NetworkMapper(object):
                     )
                 )
                 continue
+
+            # build map based on IPs
             for _if_name, _if_data in _pillar.iteritems():
                 if 'address' in _if_data:
                     _if = ipaddress.IPv4Interface(
@@ -130,6 +132,8 @@ class NetworkMapper(object):
     def _map_configured_networks(self):
         # class uses nodes from self.nodes dict
         _confs = {}
+
+        # TODO: parse /etc/network/interfaces
 
         return _confs
 

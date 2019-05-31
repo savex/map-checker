@@ -16,6 +16,10 @@ class NetworkErrors(ErrorIndex):
     NET_NODE_NON_RESPONSIVE = next(_c)
     NET_NODE_UNEXPECTED_IF = next(_c)
     NET_NO_RUNTIME_NETWORK = next(_c)
+    NET_PING_SUCCESS = next(_c)
+    NET_PING_TIMEOUT = next(_c)
+    NET_PING_ERROR = next(_c)
+    NET_PING_NOT_RESOLVED = next(_c)
 
     def __init__(self):
         super(NetworkErrors, self).__init__("NET")
@@ -51,6 +55,22 @@ class NetworkErrors(ErrorIndex):
         self.add_error_type(
             self.NET_NO_RUNTIME_NETWORK,
             "Reclass network not found in Runtime"
+        )
+        self.add_error_type(
+            self.NET_PING_SUCCESS,
+            "Network Ping successfull"
+        )
+        self.add_error_type(
+            self.NET_PING_TIMEOUT,
+            "Ping Timeout from source to target"
+        )
+        self.add_error_type(
+            self.NET_PING_ERROR,
+            "Error while conducting ping"
+        )
+        self.add_error_type(
+            self.NET_PING_NOT_RESOLVED,
+            "Host not resolved while conducting Ping"
         )
 
 
