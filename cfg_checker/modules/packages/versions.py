@@ -19,7 +19,7 @@ class PkgVersions(object):
 
     def __init__(self):
         # preload csv file
-        logger_cli.info("# Preloading MCP release versions")
+        logger_cli.info("# Preloading specific MCP release versions")
         with open(os.path.join(
             pkg_dir,
             'versions',

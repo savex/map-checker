@@ -9,7 +9,8 @@ README = open(os.path.join(here, 'README.md')).read()
 DATA = [
     ('etc', [f for f in glob.glob(os.path.join('etc', '*'))]),
     ('templates', [f for f in glob.glob(os.path.join('templates', '*'))]),
-    ('scripts', [f for f in glob.glob(os.path.join('scripts', '*'))])
+    ('scripts', [f for f in glob.glob(os.path.join('scripts', '*'))]),
+    ('versions', [f for f in glob.glob(os.path.join('versions', '*'))])
 ]
 
 dependencies = [
@@ -33,7 +34,7 @@ entry_points = {
 
 setup(
     name="Mirantis Cloud Configuration Checker",
-    version="0.1",
+    version="0.4",
     author="Alex Savatieiev",
     author_email="osavatieiev@mirantis.com",
     classifiers=[
