@@ -139,10 +139,18 @@ class NetworkPinger(object):
             _result = _results[src]
             try:
                 _result = json.loads(_result)
-            except ValueError:
+            except (ValueError, TypeError):
                 _progress.clearline()
                 logger_cli.error(
-                    "# ERROR: Unexpected salt return: '{}'\n".format(_result)
+                    "# ERROR: Unexpected salt return for '{}': '{}'\n".format(
+                        src,
+                        _result
+                    )
+                )
+                self.errors.add_error(
+                    self.errors.NET_NODE_NON_RESPONSIVE,
+                    node=src,
+                    response=_result
                 )
                 continue
             # Handle return codes
