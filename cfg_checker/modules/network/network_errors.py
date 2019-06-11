@@ -42,7 +42,7 @@ class NetworkErrors(ErrorIndex):
         )
         self.add_error_type(
             self.NET_MASK_MISMATCH,
-            "IFs mask settings for the same subnet is not the same"
+            "IFs mask settings for subnet is not the same"
         )
         self.add_error_type(
             self.NET_NODE_NON_RESPONSIVE,
