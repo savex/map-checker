@@ -346,6 +346,7 @@ class NetworkMapper(object):
                     # in case of manual and dhcp, no check possible
                     _gate = "-"
                     _d_gate = "-"
+                    _d_gate_str = "-"
                 # iterate through interfaces
                 _a = _runtime[network][hostname]
                 for _host in _a:
