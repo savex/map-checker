@@ -10,12 +10,14 @@ class NetworkErrors(ErrorIndex):
     # error type codes here
     NET_MTU_MISMATCH = next(_c)
     NET_MTU_EMPTY = next(_c)
+    NET_NO_RC_IF_STATUS = next(_c)
     NET_DUPLICATE_IF = next(_c)
     NET_SUBNET_INTERSECT = next(_c)
     NET_MASK_MISMATCH = next(_c)
     NET_NODE_NON_RESPONSIVE = next(_c)
     NET_NODE_UNEXPECTED_IF = next(_c)
     NET_NO_RUNTIME_NETWORK = next(_c)
+    NET_UNEXPECTED_GATEWAY = next(_c)
     NET_PING_SUCCESS = next(_c)
     NET_PING_TIMEOUT = next(_c)
     NET_PING_ERROR = next(_c)
@@ -31,6 +33,10 @@ class NetworkErrors(ErrorIndex):
         self.add_error_type(
             self.NET_MTU_EMPTY,
             "MTU value is not 1500 on runtime and empty in reclass"
+        )
+        self.add_error_type(
+            self.NET_NO_RC_IF_STATUS,
+            "Reclass has no IF 'enable' status value"
         )
         self.add_error_type(
             self.NET_DUPLICATE_IF,
@@ -55,6 +61,10 @@ class NetworkErrors(ErrorIndex):
         self.add_error_type(
             self.NET_NO_RUNTIME_NETWORK,
             "Reclass network not found in Runtime"
+        )
+        self.add_error_type(
+            self.NET_UNEXPECTED_GATEWAY,
+            "Runtime has unexpected gateway set for specific network"
         )
         self.add_error_type(
             self.NET_PING_SUCCESS,

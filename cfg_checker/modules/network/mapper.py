@@ -305,9 +305,18 @@ class NetworkMapper(object):
                 _if_name = _runtime[network][hostname][0]["name"]
                 # get proper reclass
                 _r = self.interfaces[hostname][_if_name]['reclass']
-                _if_rc = "" if _r else "*"
                 _if_name_suffix = ""
                 # get the proto value
+                if _r:
+                    _if_rc = ""
+                else:
+                    self.errors.add_error(
+                        self.errors.NET_NODE_UNEXPECTED_IF,
+                        host=hostname,
+                        if_name=_if_name
+                    )
+                    _if_rc = "*"
+
                 if "proto" in _r:
                     _proto = _r['proto']
                 else:
@@ -320,14 +329,6 @@ class NetworkMapper(object):
 
                 if _if_name_suffix:
                     _if_name_suffix = "({})".format(_if_name_suffix)
-
-                # check reclass has this interface
-                if _proto != "-" and not _r:
-                    self.errors.add_error(
-                        self.errors.NET_NODE_UNEXPECTED_IF,
-                        host=hostname,
-                        if_name=_if_name
-                    )
 
                 # get gate and routes if proto is static
                 if _proto == 'static':
@@ -371,32 +372,32 @@ class NetworkMapper(object):
                             # if values not match, put *
                             if _gate != _r_gate and _d_gate_str != _r_gate:
                                 # if values not match, check if default match
+                                self.errors.add_error(
+                                    self.errors.NET_UNEXPECTED_GATEWAY,
+                                    host=hostname,
+                                    if_name=_if_name,
+                                    ip=_ip_str,
+                                    gateway=_gate
+                                )
                                 _gate_error = "*"
 
                         # IF status in reclass
                         _e = "enabled"
                         if _e not in _r:
+                            self.errors.add_error(
+                                self.errors.NET_NO_RC_IF_STATUS,
+                                host=hostname,
+                                if_name=_if_name
+                            )
                             _up_error = "*"
 
                         _rc_mtu = _r['mtu'] if 'mtu' in _r else None
                         _rc_mtu_s = ""
-                        if _rc_mtu:
-                            # there is a reclass MTU, save it
-                            _rc_mtu_s = str(_rc_mtu)
-                        elif _host['mtu'] == "1500" \
-                                or _proto == "-" \
-                                or _proto == "dhcp":
-                            # 1500 is a default value => reclass not have it
-                            # or this is a fancy network
-                            pass
-                        else:
-                            # this is an error
-                            _mtu_error = "*"
-
                         # check if this is a VIP address
                         # no checks needed if yes.
                         if _host['vip'] != _ip_str:
                             if _rc_mtu:
+                                _rc_mtu_s = str(_rc_mtu)
                                 # if there is an MTU value, match it
                                 if _host['mtu'] != _rc_mtu_s:
                                     self.errors.add_error(
@@ -412,7 +413,8 @@ class NetworkMapper(object):
                                 else:
                                     # empty the matched value
                                     _rc_mtu_s = ""
-                            elif _host['mtu'] != '1500':
+                            elif _host['mtu'] != '1500' and \
+                                    _proto not in ["-", "dhcp"]:
                                 # there is no MTU value in reclass
                                 # and runtime value is not default
                                 self.errors.add_error(
