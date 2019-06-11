@@ -46,7 +46,7 @@ def make_action_label(act):
         const.ACT_UPGRADE: "Upgrade possible",
         const.ACT_NEED_UP: "Needs upgrade",
         const.ACT_NEED_DOWN: "Needs downgrade",
-        const.ACT_REPO: "Needs repo update",
+        const.ACT_REPO: "Repo update",
         const.ACT_NA: ""
     }
     return _act_labels[act]

@@ -30,7 +30,7 @@ class CloudPackageChecker(object):
             )
 
         self.force_tag = force_tag
-        self.exclude_repos_keywords = exclude_keywords
+        self.exclude_keywords = exclude_keywords
 
     @staticmethod
     def presort_packages(all_packages, full=None):
@@ -190,7 +190,7 @@ class CloudPackageChecker(object):
         logger_cli.info("# Openstack version: {}".format(_os))
         logger_cli.info(
             "# Release versions repos keyword exclude list: {}".format(
-                ", ".join(self.exclude_repos_keywords)
+                ", ".join(self.exclude_keywords)
             )
         )
 
@@ -233,15 +233,16 @@ class CloudPackageChecker(object):
                             _name,
                             tag=self.force_tag,
                             include=[_os, _linux, _arch],
-                            exclude=self.exclude_repos_keywords
+                            exclude=self.exclude_keywords
                         )
                         # if nothing found, look everywhere
+                        # but with no word 'openstack'
                         if not _r:
                             _r = self.rm.get_filtered_versions(
                                 _name,
                                 tag=self.force_tag,
                                 include=[_linux, _arch],
-                                exclude=self.exclude_repos_keywords
+                                exclude=self.exclude_keywords + ['openstack']
                             )
                     # if nothing is found at this point,
                     # repeat search using normal tags
@@ -250,7 +251,7 @@ class CloudPackageChecker(object):
                             _name,
                             tag=_mcp,
                             include=[_os, _linux, _arch],
-                            exclude=self.exclude_repos_keywords
+                            exclude=self.exclude_keywords
                         )
                     # Once again, if nothing found, look everywhere
                     if not _r:
@@ -258,7 +259,7 @@ class CloudPackageChecker(object):
                             _name,
                             tag=_mcp,
                             include=[_linux, _arch],
-                            exclude=self.exclude_repos_keywords
+                            exclude=self.exclude_keywords + ['openstack']
                         )
                     # repack versions in flat format
                     _vs = {}

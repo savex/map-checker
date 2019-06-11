@@ -31,7 +31,7 @@ all_actions = {
     ACT_UPGRADE: "upgrade possible",
     ACT_NEED_UP: "needs upgrade",
     ACT_NEED_DOWN: "needs downgrade",
-    ACT_REPO: "needs repo update",
+    ACT_REPO: "repo update",
     ACT_NA: ""
 }
 
