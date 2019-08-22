@@ -112,23 +112,27 @@ def get_host(q):
 
 s = socket.socket(socket.PF_PACKET, socket.SOCK_RAW, socket.ntohs(0x0800))
 u = unpack()
-count = 5
+count = 32
 while count > 0:
     count -= 1
     # Capture packets from network
     pkt = s.recvfrom(65565)
 
-    print "\n\n===&gt;&gt; [+] ------------ Ethernet Header----- [+]"
+    print "\n\n=== [+] ------------ Ethernet Header----- [+]"
 
     # print data on terminal
     for i in u.eth_header(pkt[0][0:14]).iteritems():
         a, b = i
         print "{} : {} | ".format(a, b),
-    print "\n===&gt;&gt; [+] ------------ IP Header ------------[+]"
+    print "\n=== [+] ------------ IP Header ------------[+]"
     for i in u.ip_header(pkt[0][14:34]).iteritems():
         a, b = i
         print "{} : {} | ".format(a, b),
-    print "\n===&gt;&gt; [+] ------------ Tcp Header ----------- [+]"
+    print "\n== [+] ------------ Tcp Header ----------- [+]"
     for i in u.tcp_header(pkt[0][34:54]).iteritems():
         a, b = i
         print "{} : {} | ".format(a, b),
+    print "\n===== Data ===="
+    print pkt[0][54:]
+    print "\n======="
+    print pkt[1:]

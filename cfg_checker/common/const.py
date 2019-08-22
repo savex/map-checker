@@ -35,12 +35,17 @@ all_actions = {
     ACT_NA: ""
 }
 
-all_statuses = {
+all_pkg_statuses = {
     VERSION_OK: "ok",
     VERSION_UP: "upgraded",
     VERSION_DOWN: "downgraded",
     VERSION_ERR: "error",
     VERSION_NA: "no status"
+}
+
+node_status = {
+    NODE_UP: "up",
+    NODE_DOWN: "down"
 }
 
 uknown_code = "unk"

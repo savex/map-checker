@@ -33,8 +33,8 @@ entry_points = {
 
 
 setup(
-    name="Mirantis Cloud Configuration Checker",
-    version="0.4",
+    name="mcp-checker",
+    version="0.41a",
     author="Alex Savatieiev",
     author_email="osavatieiev@mirantis.com",
     classifiers=[
