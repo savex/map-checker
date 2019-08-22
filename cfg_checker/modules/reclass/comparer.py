@@ -62,7 +62,7 @@ class ModelComparer(object):
                 _size = f.tell()
             # TODO: do smth with the data
             if not _yaml:
-                logger_cli.warning("WARN: empty file '{}'".format(fname))
+                # logger.warning("WARN: empty file '{}'".format(fname))
                 _yaml = {}
             else:
                 logger.debug("...loaded YAML '{}' ({}b)".format(fname, _size))
@@ -149,6 +149,11 @@ class ModelComparer(object):
                 _new_path = path + ":" + k
             # ignore _source key
             if k == "_source":
+                continue
+            # ignore secrets
+            if isinstance(k, str) and k == "secrets.yml":
+                continue
+            if isinstance(k, str) and k.find("_password") > 0:
                 continue
             # check if this is an env name cluster entry
             if dict2 is not None and \
