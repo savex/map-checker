@@ -166,7 +166,7 @@ class _TMPLBase(_Base):
         self.jinja2_env.filters['pkg_action_label'] = make_pkg_action_label
         self.jinja2_env.filters['pkg_action_class'] = make_pkg_action_class
         self.jinja2_env.filters['node_status_class'] = make_node_status
-        self.jinja2_env.filters['make_repo_info'] = make_repo_info
+        self.jinja2_env.filters['pkg_repo_info'] = make_repo_info
 
         # render!
         logger_cli.info("-> Using template: {}".format(self.tmpl))
