@@ -81,6 +81,7 @@ def make_pkg_status_label(sts):
         const.VERSION_OK: "OK",
         const.VERSION_UP: "Upgraded",
         const.VERSION_DOWN: "Downgraded",
+        const.VERSION_WARN: "WARNING",
         const.VERSION_ERR: "ERROR",
         const.VERSION_NA: "N/A"
     }

@@ -15,6 +15,7 @@ VERSION_NA = next(_cnt)
 VERSION_OK = next(_cnt)
 VERSION_UP = next(_cnt)
 VERSION_DOWN = next(_cnt)
+VERSION_WARN = next(_cnt)
 VERSION_ERR = next(_cnt)
 
 # action const order is important!
@@ -39,6 +40,7 @@ all_pkg_statuses = {
     VERSION_OK: "ok",
     VERSION_UP: "upgraded",
     VERSION_DOWN: "downgraded",
+    VERSION_WARN: "warning",
     VERSION_ERR: "error",
     VERSION_NA: "no status"
 }
@@ -65,6 +67,8 @@ all_roles_map = {
     "mon": "monitoring",
     "msg": "messaging",
     "mtr": "stacklight_metering",
+    "ntw": "contrail_networking",
+    "nal": "contrail_analytics",
     "osd": "storage_node",
     "prx": "proxy",
     "rgw": "storage_rados",

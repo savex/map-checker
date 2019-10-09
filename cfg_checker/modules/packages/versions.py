@@ -303,17 +303,17 @@ class VersionCmpResult(object):
                     self.action = const.ACT_UPGRADE
                 elif i < r and r < c:
                     # installed version is older vs release version
-                    self.status = const.VERSION_ERR
+                    self.status = const.VERSION_WARN
                     self.action = const.ACT_NEED_UP
                     self.target = r
                 elif i < r and c == r:
                     # installed version is older vs release version
-                    self.status = const.VERSION_ERR
+                    self.status = const.VERSION_WARN
                     self.action = const.ACT_NEED_UP
                     self.target = c
                 elif c < r:
                     # installed and repo versions older vs release version
-                    self.status = const.VERSION_ERR
+                    self.status = const.VERSION_WARN
                     self.action = const.ACT_REPO
             # I > C
             # installed version is newer
@@ -321,7 +321,7 @@ class VersionCmpResult(object):
                 self.target = c
                 if c == r:
                     # some unknown version installed
-                    self.status = const.VERSION_ERR
+                    self.status = const.VERSION_WARN
                     self.action = const.ACT_NEED_DOWN
                 elif c > r:
                     # installed and repo versions newer than release

@@ -106,10 +106,12 @@
 
         .ok {color: darkslategray;}
         .error {color: white; background-color: darkred;}
+        .warning {color: black; background-color: lightgoldenrodyellow;}
         .upgraded {color: whitesmoke; background-color: darkslategray;}
         .downgraded {color: red;}
 
         .smallgreytext {float: right; font-size: 0.5em; color: gray;}
+        .tooltiptext { top: 120%; }
 
         /* Table specific */
         .nodes tr:nth-child(even) {
@@ -233,6 +235,20 @@
             {% endfor %}
             {% if not errors[id_label] %}
             <tr><td class="note" colspan="7">no errors found </td></tr>
+            {% endif %}
+
+            <!-- Print warnings -->
+            <tr><td colspan="7">Warnings ({{ warnings[id_label] }})</td></tr>
+            {% for pkg_name in pkg_dict | get_sorted_keys %}
+            {% set dat = pkg_dict[pkg_name] %}
+                {% if status_warn in dat['results'] %}
+                    {% set action_to_show = dat['results'][status_warn].keys() | get_max %}
+                    {% call render_package(pkg_name, dat, status_warn, action_to_show, id_label) %}
+                    {% endcall %}
+                {% endif%}
+            {% endfor %}
+            {% if not warnings[id_label] %}
+            <tr><td class="note" colspan="7">no warnings found </td></tr>
             {% endif %}
 
             <!-- Print downgrades -->
