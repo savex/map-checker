@@ -235,6 +235,12 @@ class HTMLNetworkReport(_TMPLBase):
             for node, dt in _dict.iteritems():
                 dt[_key] = {}
                 if dt['status'] == DOWN:
+                    dt.pop(_key_r)
+                    continue
+                if not dt[_key_r]:
+                    # no stats collected, put negatives
+                    dt.pop(_key_r)
+                    dt[_key] = {}
                     continue
                 lines = dt[_key_r].splitlines()
                 for line in lines:
@@ -261,6 +267,12 @@ class HTMLNetworkReport(_TMPLBase):
             for node, dt in _dict.iteritems():
                 dt[_key] = {}
                 if dt['status'] == DOWN:
+                    dt.pop(_key_r)
+                    continue
+                if not dt[_key_r]:
+                    # no stats collected, put negatives
+                    dt.pop(_key_r)
+                    dt[_key] = {}
                     continue
                 li = dt[_key_r].split()
                 dt[_key]['total'] = li[1]
@@ -289,6 +301,12 @@ class HTMLNetworkReport(_TMPLBase):
             for node, dt in _dict.iteritems():
                 dt[_key] = {}
                 if dt['status'] == DOWN:
+                    dt.pop(_key_r)
+                    continue
+                if not dt[_key_r]:
+                    # no stats collected, put negatives
+                    dt.pop(_key_r)
+                    dt[_key] = {}
                     continue
                 lines = dt[_key_r].splitlines()
                 for line in lines:
@@ -317,6 +335,12 @@ class HTMLNetworkReport(_TMPLBase):
                 dt = _dict[node]
                 dt[_key] = {}
                 if dt['status'] == DOWN:
+                    dt.pop(_key_r)
+                    continue
+                if not dt[_key_r]:
+                    # no stats collected, put negatives
+                    dt.pop(_key_r)
+                    dt[_key] = {}
                     continue
                 lines = dt[_key_r].splitlines()
                 for line in lines:
@@ -429,17 +453,27 @@ class HTMLNetworkReport(_TMPLBase):
 
         # disk space
         # sample: /dev/vda1 78G 33G 45G 43%
+        _key = "disk"
+        _key_r = "disk_raw"
         salt_master.get_cmd_for_nodes(
             "df -h | sed -n '/^\\/dev/s/ \\+/ /gp' | cut -d\" \" -f 1-5",
             "disk_raw",
             target_dict=data["nodes"]
         )
-        for _data in data["nodes"].itervalues():
-            _data["disk"] = {}
+        for dt in data["nodes"].itervalues():
+            if dt['status'] == DOWN:
+                dt.pop(_key_r)
+                continue
+            if not dt[_key_r]:
+                # no stats collected, put negatives
+                dt.pop(_key_r)
+                dt[_key] = {}
+                continue
+            dt["disk"] = {}
             # show first device row by default
-            _data["disk_max_dev"] = None
-            _d = _data["disk"]
-            _r = _data["disk_raw"]
+            dt["disk_max_dev"] = None
+            _d = dt["disk"]
+            _r = dt["disk_raw"]
             _r = _r.splitlines()
             _max = -1
             for idx in range(0, len(_r)):
@@ -448,7 +482,7 @@ class HTMLNetworkReport(_TMPLBase):
                 _d[_t[0]]['v'] = _t[1:]
                 _chk = int(_t[-1].split('%')[0])
                 if _chk > _max:
-                    _data["disk_max_dev"] = _t[0]
+                    dt["disk_max_dev"] = _t[0]
                     _max = _chk
                 if _chk > _disk_critical:
                     _d[_t[0]]['f'] = "fail"
