@@ -224,6 +224,35 @@ class HTMLNetworkReport(_TMPLBase):
             else:
                 return int(value)
 
+        def _dmidecode(_dict, type=0):
+            _key = "dmi"
+            _key_r = "dmi_r"
+            _f_cmd = salt_master.get_cmd_for_nodes
+            _cmd = "dmidecode -t {}".format(type)
+            _f_cmd(_cmd, _key_r, target_dict=_dict)
+            # TODO: parse BIOS output or given type
+            pass
+
+        def _lsblk(_dict):
+            _key = "lsblk"
+            _key_r = "lsblk_raw"
+            _f_cmd = salt_master.get_cmd_for_nodes
+            _columns = [
+                "NAME",
+                "HCTL",
+                "TYPE",
+                "SIZE",
+                "VENDOR",
+                "MODEL",
+                "SERIAL",
+                "REV",
+                "TRAN"
+            ]
+            _cmd = "lsblk -S --output {}".format(",".join(_columns))
+            _f_cmd(_cmd, _key_r, target_dict=_dict)
+            # TODO: parse lsblk output
+            pass
+
         def _lscpu(_dict):
             _key = "lscpu"
             _key_r = "lscpu_raw"

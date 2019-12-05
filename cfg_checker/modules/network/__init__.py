@@ -157,7 +157,7 @@ def do_ping(args):
 
         # if set, print details
         if args.detailed:
-            _pinger.print_error_details()
+            _pinger.print_details()
 
         return
 

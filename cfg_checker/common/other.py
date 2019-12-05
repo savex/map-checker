@@ -99,7 +99,10 @@ class Utils(object):
     def get_node_code(self, fqdn):
         # validate
         _isvalid, _message = self.validate_name(fqdn, message=True)
-        _code = re.findall(r"[a-zA-Z]+?(?=(?:[0-9]+$)|(?:\-+?)|(?:\_+?)|$)", fqdn.split('.')[0])
+        _code = re.findall(
+            r"[a-zA-Z]+?(?=(?:[0-9]+$)|(?:\-+?)|(?:\_+?)|$)",
+            fqdn.split('.')[0]
+        )
         # check if it is valid and raise if not
         if _isvalid:
             # try to match it with ones in map
