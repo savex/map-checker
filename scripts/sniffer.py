@@ -121,15 +121,15 @@ while count > 0:
     print "\n\n=== [+] ------------ Ethernet Header----- [+]"
 
     # print data on terminal
-    for i in u.eth_header(pkt[0][0:14]).iteritems():
+    for i in u.eth_header(pkt[0][0:14]).items():
         a, b = i
         print "{} : {} | ".format(a, b),
     print "\n=== [+] ------------ IP Header ------------[+]"
-    for i in u.ip_header(pkt[0][14:34]).iteritems():
+    for i in u.ip_header(pkt[0][14:34]).items():
         a, b = i
         print "{} : {} | ".format(a, b),
     print "\n== [+] ------------ Tcp Header ----------- [+]"
-    for i in u.tcp_header(pkt[0][34:54]).iteritems():
+    for i in u.tcp_header(pkt[0][34:54]).items():
         a, b = i
         print "{} : {} | ".format(a, b),
     print "\n===== Data ===="

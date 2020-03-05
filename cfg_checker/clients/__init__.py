@@ -21,9 +21,5 @@ def get_salt_remote(config):
     # create it once
     if salt is None:
         salt = SaltRemote()
-        # do most expensive operation with no strict timeout possible
-        # all nodes that answer ping
-        # salt.nodes_active = salt.get_active_nodes()
-
     # return once required
     return salt

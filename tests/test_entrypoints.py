@@ -1,4 +1,4 @@
-from test_base import CfgCheckerTestBase
+from tests.test_base import CfgCheckerTestBase
 
 
 class TestEntrypoints(CfgCheckerTestBase):
