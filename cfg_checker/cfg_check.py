@@ -32,6 +32,20 @@ def config_check_entrypoint():
         action='store_true', default=True,
         help="Use sudo for getting salt creds"
     )
+
+    parser.add_argument(
+        '--skip-nodes',
+        metavar='skip_string', default=None,
+        help="String with nodes to skip. Only trailing '*' supported!"
+             " Example: 'cmp*,ctl01'"
+    )
+
+    parser.add_argument(
+        '--skip-nodes-file',
+        metavar='skip_nodes_file', default=None,
+        help="Filename with nodes to skip. Note: use fqdn node names."
+    )
+
     subparsers = parser.add_subparsers(dest='command')
 
     # create parsers

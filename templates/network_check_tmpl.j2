@@ -50,21 +50,21 @@
         }
         td > .disk_group {
             display: grid;
-            grid-template-columns: auto auto auto auto auto;
+            grid-template-columns: 170px 40px 40px 40px 40px;
             padding-left: 0px;
             padding-right: 0px;
             margin: 1px;
         }
-        td > .ram_group, td > .net_group {
+        td > .ram_group {
             display: grid;
-            grid-template-columns: auto auto auto auto;
+            grid-template-columns: 40px 40px 40px 40px;
             padding-left: 0px;
             padding-right: 0px;
             margin: 1px;
         }
         td > .net_group {
             display: grid;
-            grid-template-columns: auto auto auto auto auto;
+            grid-template-columns: 50px 50px 40px 40px 40px;
             padding-left: 0px;
             padding-right: 0px;
             margin: 1px;
@@ -87,20 +87,42 @@
 
 	    .status_none { border-radius: 10px; width: 8px; }
 	    .status_up { border-radius: 10px; width: 8px; background-color: #393; color: #393; }
-	    .status_down { border-radius: 10px; width: 8px; background-color: #933; color: #933; }
-        
+        .status_down { border-radius: 10px; width: 8px; background-color: #933; color: #933; }
+        .status_skip { border-radius: 10px; width: 8px; background-color: #aaa; color: #aaa; }
+
+        .down > .col_name, .down > .col_role, .down > .col_down {
+            background-color: #fee;
+            background-image: linear-gradient(white, #fee, #fee, white);
+            margin: 0px;
+        }
+        .skip > .col_name, .skip > .col_role, .skip > .col_skip {
+            background-color: #eee;
+            background-image: linear-gradient(white, #eee, #eee, white);
+            margin: 0px;
+        }
+        .down > .col_name, .skip > .col_name { padding-left: 3px; }
+        .down > .col_role, .skip > .col_role { padding-left: 5px; }
+
         .head { height: 18px; }
-	    .col_name {	width: 250px; }
+	    .col_name {	width: 90px; }
 	    .col_role {	width: 130px; }
 	    .col_vendor { width: 70px; }
         .col_release { width: 100px; }
         .col_kernel { min-width: 100px; }
         .col_vcpu { min-width: 40px; }
         .col_net { min-width: 150px; }
-        .col_ram { min-width: 150px; }
-        .col_disk { min-width: 200px; }
+        .col_ram { min-width: 162px; }
+        .col_disk { min-width: 290px; }
+
+        .col_down, .col_skip {
+            min-width: 1020px;
+            text-align: left;
+            font-style: italic;
+            padding-left: 50px !important;
+            color: gray;
+        }
         
-        .col_node_notes { width: 384px; }
+        .col_node_notes { width: 225px; }
         .col_cpu_notes { width: 177px; }
 
         .meters {
@@ -137,9 +159,11 @@
         }
         .cpu { border-color: #a0c0a0; background-color: rgb(252, 248, 248); }
         .net { border-color: #c0c0a0; background-color: rgb(255, 255, 251); text-align: right; }
-        .ram { border-color: #a0c0c0; background-color: rgb(255, 250, 250); }
-        .disk { border-color: #cedfdf; background-color: rgb(237, 241, 243); }
-
+        .ram { border-color: #a0c0c0; background-color: rgb(255, 250, 250); text-align: right; }
+        .disk { border-color: #cedfdf; background-color: rgb(237, 241, 243); text-align: right; }
+        .disk_group > .path {
+            text-align: left;
+        }
         .map_grid {
             display: grid;
             grid-template-columns: auto auto auto auto auto auto auto auto auto auto;
@@ -262,36 +286,53 @@
                 </div>
             </td>
             <td class="head col_net">
-                <div class="meters net">
-                    <div class="meter net">Total</div>
-                    <div class="meter net">Dropped</div>
-                    <div class="meter net">Squeeze</div>
-                    <div class="meter net">Collide</div>
+                <div class="net_group">
+                    <div class="item net">vCpu</div>
+                    <div class="item net">Total</div>
+                    <div class="item net">Drop</div>
+                    <div class="item net">Sq.</div>
+                    <div class="item net">Cl.</div>
                 </div>
             </td>
             <td class="head col_ram">
-                <div class="meters">
-                    <div class="meter ram">Total</div>
-                    <div class="meter ram">Used</div>
-                    <div class="meter ram">Free</div>
-                    <div class="meter ram">Available</div>
+                <div class="ram_group">
+                    <div class="item ram">Total</div>
+                    <div class="item ram">Used</div>
+                    <div class="item ram">Free</div>
+                    <div class="item ram">Avail.</div>
                 </div>
             </td>
             <td class="head col_disk">
-                <div class="meters">
-                    <div class="meter disk">device</div>
-                    <div class="meter disk">total</div>
-                    <div class="meter disk">used</div>
-                    <div class="meter disk">free</div>
-                    <div class="meter disk">percent</div>
+                <div class="disk_group">
+                    <div class="item disk path">Device path</div>
+                    <div class="item disk">Total</div>
+                    <div class="item disk">Used</div>
+                    <div class="item disk">Free</div>
+                    <div class="item disk">%</div>
                 </div>
             </td>
         </tr>
     {% for node in nodes.keys() | sort %}
         {% set _ndat = nodes[node] %}
+        {% set _status = _ndat['status'] | node_status_class %}
+        {% if _status == 'down' %}
+        <tr class="node down">
+            <td class="status_{{ _status }}">.</td>
+            <td class="head col_name">{{ _ndat['shortname'] }}</td>
+            <td class="head col_role">{{ _ndat['role'] }}</td>
+            <td class="head col_down" colspan="7"> ...no data collected: node is down</td>
+        </tr>
+        {% elif _status == 'skip' %}
+        <tr class="node skip">
+            <td class="status_{{ _status }}">.</td>
+            <td class="head col_name">{{ _ndat['shortname'] }}</td>
+            <td class="head col_role">{{ _ndat['role'] }}</td>
+            <td class="head col_skip" colspan="7"> ...no skipped from processing</td>
+        </tr>
+        {% else %}
         <tr class="node" onclick="toggleClassByID('info_{{ node }}')" id='info_{{ node }}_button'>
             <td class="status_{{ _ndat['status'] | node_status_class }}">.</td>
-            <td class="head col_name">{{ node }}</td>
+            <td class="head col_name">{{ _ndat['shortname'] }}</td>
             <td class="head col_role">{{ _ndat['role'] }}</td>
             <td class="head col_vendor">{{ _ndat['node_type'] }}</td>
             <td class="head col_release">{{ _ndat['linux_arch'] }}/{{ _ndat['linux_codename'] }}</td>
@@ -303,6 +344,7 @@
             </td>
             <td class="head col_net">
                 <div class="net_group">
+                    <div class="item net">All</div>
                     <div class="item net">{{ _ndat['net_stats']['total'][0] }}</div>
                     <div class="item net">{{ _ndat['net_stats']['total'][1] }}</div>
                     <div class="item net">{{ _ndat['net_stats']['total'][2] }}</div>
@@ -319,7 +361,7 @@
             </td>
             <td class="head col_disk">
                 <div class="disk_group">
-                    <div class="item disk">{{ _ndat['disk_max_dev'] }}</div>
+                    <div class="item disk path">{{ _ndat['disk_max_dev'] }}</div>
                     {% for val in _ndat['disk'][_ndat['disk_max_dev']]['v'] %}
                     <div class="item disk {{ _ndat['disk'][_ndat['disk_max_dev']]['f'] }}">{{ val }}</div>
                     {% endfor %}
@@ -359,7 +401,7 @@
             <td class="col_disk">
                 <div class="disk_group">
                     {% for dev in _ndat['disk'].keys() | sort %}
-                    <div class="item disk">{{ dev }}</div>
+                    <div class="item disk path">{{ dev }}</div>
                     {% for val in _ndat['disk'][dev]['v'] %}
                     <div class="item disk {{ _ndat['disk'][dev]['f'] }}">{{ val }}</div>
                     {% endfor %}
@@ -367,6 +409,7 @@
                 </div>
             </td>
         </tr>
+        {% endif %}
     {% endfor %}
     </table>
     <hr>
@@ -453,7 +496,7 @@
 
 <!-- Cluster nodes page -->
 {% call nodes_page(nodes, "nodes") %}
-    Cluster nodes status and simple meterings
+    Cluster nodes status and simple meterings in *.{{ domain }}
 {% endcall %}
 
 <!-- Cluster nodes page -->

@@ -20,12 +20,11 @@
         td.package_name {column-width: 200px; padding-left: 10px; text-align: left;}
         td.node_name {column-width: 210px;}
         td.installed {column-width: 16%;}
-        td.status_container {column-width: 200px;}
         td.candidate {column-width: 16%;}
         td.release {column-width: 13%;}
 
         .status_container {
-            display: inline-block;
+            display: inline-flex;
         }
 
         .status {
@@ -48,6 +47,22 @@
             padding-right: 5px;
             color: gray;
             background-color: #d4dad9;
+            text-align: center;
+        }
+
+        .node {
+            display: block;
+            float: left;
+            width: auto;
+            padding: 1px;
+            padding-left: 2px;
+            padding-right: 2px;
+            margin-left: 3px;
+            border-width: 1px;
+            border-color: gray;
+            border-style: solid;
+            color: gray;
+            background-color: white;
             text-align: center;
         }
 
@@ -86,6 +101,25 @@
         .status_container .possible {
             color: gray;
             background-color: #d4dad9;
+        }
+
+        .status_container .node_error {
+            color: red;
+            border-color: red;
+            background-color: white;
+        }
+
+        .status_container .node_warning {
+            color: olive;
+            border-color: olive;
+            background-color: white;
+        }
+
+        .status_container .node_more {
+            color: gray;
+            border-color: gray;
+            background-color: white;
+            border-style: none;
         }
 
         .status_container .text {
@@ -167,18 +201,36 @@
                 {% if action_shown | pkg_action_label %}
                     <div class="action {{ action_shown | pkg_action_class }}">{{ action_shown | pkg_action_label }}</div>
                 {% endif %}
+                {% set counter = [0] %}
+                {% for status in dat['results'].keys() | sort(reverse=true) %}
+                {% if status_err == status or status_warn == status %}
+                    {% for action in dat['results'][status].keys() | sort(reverse=true) %}
+                    {% for node in dat['results'][status][action].keys() | sort %}
+                    {% if counter.append(counter.pop() + 1) %}{% endif %}
+                    {% if counter[0] < 10 %}
+                        <div class="node node_{{ status | pkg_status_class }}" alt="{{ counter }}">{{ nodes[node].shortname }}</div>
+                    {% endif %}
+                    {% endfor %}
+                    {% endfor %}
+                {% endif %}
+                {% endfor %}
+
+                {% if counter[0] > 10 %}
+                    <div class="node node_more" alt="{{ counter[0]-10 }} more">...</div>
+                {% endif %}
+
             </td>
         </tr>
         <tr class="collapsable" id="{{ id_label }}_{{ pkg_name }}_{{ status_shown }}_{{ action_shown }}"><td colspan="7">
         <table class="nodes"><tbody>
+        {% set counter = [0] %}
         {% for status in dat['results'].keys() | sort(reverse=true) %}
         {% for action in dat['results'][status].keys() | sort(reverse=true) %}
-        {% set counter = 1 + loop.index0 %}
         {% for node in dat['results'][status][action].keys() | sort %}
-        {% set n_counter = 1 + loop.index0 %}
+        {% if counter.append(counter.pop() + 1) %}{% endif %}
         {% set nd = dat['results'][status][action][node] %}
         <tr>
-            <td class="repo">{{ n_counter }}</td>
+            <td class="repo">{{ counter[0] }}</td>
             <td class="node_name">{{ node }}</td>
             <td class="status_container">
                 <div class="status {{ status | pkg_status_class }}">{{ status | pkg_status_label }}</div>
