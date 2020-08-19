@@ -95,8 +95,6 @@ class CfgCheckerTestBase(unittest.TestCase):
         sys.stderr = io.StringIO()
         logging.disable(logging.CRITICAL)
         yield
-        self.last_stderr = sys.stderr.read()
-        self.last_stdout = sys.stdout.read()
         sys.stdout = save_stdout
         sys.stderr = save_stderr
 
