@@ -242,7 +242,7 @@ class SaltRemote(SaltRest):
             _payload['arg'] = param
         if kwarg:
             _payload['kwarg'] = kwarg
-
+        logger_cli.debug("SaltRequest: POST '{}'".format(_payload))
         _response = self.salt_request('post', [_payload])
         if isinstance(_response, list):
             return _response[0]

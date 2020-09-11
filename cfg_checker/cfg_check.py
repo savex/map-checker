@@ -2,7 +2,8 @@ import os
 import sys
 from logging import DEBUG, INFO
 
-from cfg_checker.cli.command import execute_command, helps, parsers
+from cfg_checker.cli.command import execute_command, helps, parsers, \
+    parsers_inits
 from cfg_checker.common import config, logger, logger_cli
 from cfg_checker.helpers.args_utils import MyParser
 
@@ -54,7 +55,7 @@ def config_check_entrypoint():
             _command,
             help=helps[_command]
         )
-        parsers[_command](_parser)
+        parsers[_command] = parsers_inits[_command](_parser)
 
     # parse arguments
     try:
@@ -71,6 +72,10 @@ def config_check_entrypoint():
         )
         sys.exit(1)
 
+    if not args.command:
+        parser.print_help()
+        logger_cli.info("\n# Please, type a command listed above")
+        sys.exit(1)
     # Pass externally configured values
     config.ssh_uses_sudo = args.sudo
 

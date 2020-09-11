@@ -70,7 +70,7 @@ class SaltNodes(object):
             _valid, _invalid = utils.get_nodes_list(skip_list_file)
             logger_cli.info(
                 "\n# WARNING: Detected invalid entries "
-                "in nodes skip list:\n".format(
+                "in nodes skip list: {}\n".format(
                     "\n".join(_invalid)
                 )
             )
