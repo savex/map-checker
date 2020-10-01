@@ -59,16 +59,19 @@ You can also create your env file to connect to env
 - [*Done*] Add possibility to check cloud remotely
 - [*Done*] Add possibility to have several ready to use cloud connection configurations
 - [*Done*] Use flexible plugin structure to execute modules
+- [*Done*] Prepare script to create venv
+- [*Done*] Reformat reclass compare file
+- [*Done*] Finalize Network check HTML report
+- [*Done*] Do simple rule-based checks on network
+- [*Done*] Add node params to output
 
-TODO:
-- Check root on startup, exit
-- Prepare script to create venv
-- Reformat reclass compare file
-- Finalize Network check HTML report
-- Do simple rule-based checks on network
+# TODO
 - Implement simple packet sniff mechanics to check node-node VCP trafic flow
-- Add node params to output
 - Format reclass compare file
 
+
+# Kube links
+  https://github.com/kubernetes-client/python/blob/master/examples/api_discovery.py
+  https://github.com/kubernetes-client/python/blob/master/examples/remote_cluster.py
 
 Cheers!

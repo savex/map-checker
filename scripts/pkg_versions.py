@@ -7,7 +7,8 @@ from multiprocessing.dummy import Pool
 def shell(command):
     _ps = subprocess.Popen(
         command.split(),
-        stdout=subprocess.PIPE
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE
     ).communicate()[0].decode()
 
     return _ps
@@ -50,4 +51,7 @@ for res in result:
     pkgs[_pkg]['raw'] = res[3]
 
 buff = json.dumps(pkgs)
-sys.stdout.write(buff)
+if len(sys.argv) > 1 and sys.argv[1] == 'stdout':
+    sys.stdout.write(buff)
+else:
+    print(buff)
