@@ -1,5 +1,5 @@
 from cfg_checker.common import logger_cli
-from cfg_checker.common.settings import ENV_TYPE_SALT
+from cfg_checker.common.settings import ENV_TYPE_SALT, ENV_TYPE_KUBE
 from cfg_checker.common.exception import CheckerException
 from cfg_checker.helpers import args_utils
 from cfg_checker.modules.network import checker, mapper, pinger
@@ -29,23 +29,6 @@ def _selectClass(_env, strClassHint="checker"):
         )
     else:
         return _class
-
-
-def _selectChecker(_env):
-    pChecker = None
-    if _env == ENV_TYPE_SALT:
-        pChecker = checker.SaltNetworkChecker(
-            config,
-            skip_list=_skip,
-            skip_list_file=_skip_file
-        )
-    elif _env == ENV_TYPE_KUBE:
-        pChecker = checker.KubeNetworkChecker(
-            config,
-            skip_list=_skip,
-            skip_list_file=_skip_file
-        )
-    return pChecker
 
 
 def init_parser(_parser):
@@ -216,8 +199,17 @@ def do_ping(args, config):
         logger_cli.error("\n# Use mcp-check network list to get list of CIDRs")
     _cidr = args_utils.get_arg(args, "cidr")
     _skip, _skip_file = args_utils.get_skip_args(args)
-    _pinger = pinger.NetworkPinger(
+    # init mapper
+    _skip, _skip_file = args_utils.get_skip_args(args)
+    _class = _selectClass(_env, strClassHint="mapper")
+    _mapper = _class(
         config,
+        skip_list=_skip,
+        skip_list_file=_skip_file
+    )
+    # init pinger
+    _pinger = pinger.NetworkPinger(
+        _mapper,
         mtu=args.mtu,
         detailed=args.detailed,
         skip_list=_skip,
