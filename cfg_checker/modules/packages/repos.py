@@ -741,7 +741,8 @@ class RepoManager(object):
                         elif _line.startswith(' '):
                             _desc[_key] += "\n{}".format(_line)
                         else:
-                            _key, _value = _line.split(': ', 1)
+                            _key = _line[:_line.index(':')]
+                            _value = _line[_line.index(':')+1:]
                             _key = _key.lower()
 
                             _desc[_key] = _value
