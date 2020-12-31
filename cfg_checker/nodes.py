@@ -196,6 +196,9 @@ class SaltNodes(Nodes):
             logger_cli.warning(
                 "Multiple domains detected: {}".format(",".join(_domains))
             )
+            # TODO: Use domain with biggest node count by default
+            # or force it via config option
+            
         else:
             self.domain = _domains[0]
         logger_cli.info("-> {} nodes inactive".format(len(self.skip_list)))

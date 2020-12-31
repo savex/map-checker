@@ -252,9 +252,9 @@ class CheckerConfiguration(object):
                     self.kube_node_user
                 )
             else:
-                # Init keys for nodes in case of remote env
-                # KUBE_NODE_KEYPATH is provided in case of nodes key would be
-                # different to master nodes key, which is supplied
+                # Init key for nodes
+                # KUBE_NODE_KEYPATH is provided in case of node keys would be
+                # different to master node key, which is supplied
                 # using MCP_SSH_KEY (mandatory) and, for the most cases,
                 # should be the same for remote envs
                 if not self.kube_node_keypath and not self.force_no_key:
