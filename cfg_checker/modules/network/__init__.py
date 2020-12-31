@@ -223,7 +223,7 @@ def do_ping(args, config):
         return
     else:
         # save what was collected
-        _pinger.errors.save_iteration_data()
+        _pinger.mapper.errors.save_iteration_data()
 
         # print a report
         _pinger.print_summary()
