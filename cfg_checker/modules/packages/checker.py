@@ -453,7 +453,7 @@ class SaltCloudPackageChecker(CloudPackageChecker):
         self.master = SaltNodes(config)
         super(SaltCloudPackageChecker, self).__init__(
             config,
-            force_tag=None,
+            force_tag=force_tag,
             exclude_keywords=[],
             skip_list=None,
             skip_list_file=None
@@ -472,7 +472,7 @@ class KubeCloudPackageChecker(CloudPackageChecker):
         self.master = KubeNodes(config)
         super(KubeCloudPackageChecker, self).__init__(
             config,
-            force_tag=None,
+            force_tag=force_tag,
             exclude_keywords=[],
             skip_list=None,
             skip_list_file=None

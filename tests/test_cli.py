@@ -2,11 +2,14 @@ import os
 
 from unittest import mock
 
+from cfg_checker.common.settings import pkg_dir
 from tests.mocks import _fake_kube_config_path
 from tests.test_base import CfgCheckerTestBase
 
 
 os.environ['MCP_TYPE_FORCE'] = 'SALT'
+_env_name = 'local'
+_env_file = os.path.join(pkg_dir, 'etc', _env_name + '.env')
 
 
 class TestCliCommands(CfgCheckerTestBase):
@@ -150,7 +153,9 @@ class TestCliCommands(CfgCheckerTestBase):
         _module_name = 'cfg_checker.cli.command'
         _m = self._try_import(_module_name)
         _fake_args = mock.MagicMock(name="FakeArgsClass")
-        _fake_args.kube_config_path = _fake_kube_config_path
+        _fake_args.kube_config = _fake_kube_config_path
+        _fake_args.env_name = _env_name
+        _fake_args.env_config = _env_file
         _command = "reclass"
 
         from cfg_checker.common.settings import CheckerConfiguration
