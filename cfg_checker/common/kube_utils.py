@@ -57,15 +57,18 @@ def _init_kube_conf_remote(config):
         --header "Authorization: Bearer $TOKEN" --insecure
     """
     import yaml
-
-    _c_data = ssh_shell_p(
-        "sudo cat " + config.kube_config_path,
-        config.ssh_host,
-        username=config.ssh_user,
-        keypath=config.ssh_key,
-        piped=False,
-        use_sudo=config.ssh_uses_sudo,
-    )
+    if not config.kube_config_path:
+        _c_data = ssh_shell_p(
+            "sudo cat " + config.kube_config_path,
+            config.ssh_host,
+            username=config.ssh_user,
+            keypath=config.ssh_key,
+            piped=False,
+            use_sudo=config.ssh_uses_sudo,
+        )
+    else:
+        with open(config.kube_config_path, 'r') as ff:
+            _c_data = ff.read()
 
     _conf = yaml.load(_c_data, Loader=yaml.SafeLoader)
 
