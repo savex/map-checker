@@ -330,6 +330,7 @@ class CheckerConfiguration(object):
         self.ssh_uses_sudo = args.sudo
         self.kube_config_path = args.kube_config
         self.debug = args.debug
+        self.insecure = args.insecure
         self.force_no_key = args.force_no_key
         # Make sure we running on Python 3
         if sys.version_info[0] < 3 and sys.version_info[1] < 5:

@@ -14,6 +14,12 @@ def add_global_arguments(parser):
         help="Set CLI logging level to DEBUG"
     )
     parser.add_argument(
+        "-k",
+        "--insecure",
+        action="store_true", default=False,
+        help="Use insecure way in SSL requests"
+    )
+    parser.add_argument(
         '-s',
         '--sudo',
         action='store_true', default=True,
