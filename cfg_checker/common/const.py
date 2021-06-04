@@ -81,6 +81,21 @@ all_salt_roles_map = {
 }
 
 ubuntu_releases = ["trusty", "xenial", "ubuntu", "bionic", "focal"]
+kaas_ubuntu_active = [
+    "ubuntu-0.0.8",
+    "ubuntu-0.0.7",
+    "ubuntu-2020-07-30-013349",
+    "ubuntu-2020-12-14-013755",
+    "ubuntu-2021-05-27-013023"
+]
+mcp_active_tags = [
+    "2019.2.0",
+    "2019.2.10",
+    "2019.2.11",
+    "2019.2.12",
+    "2019.2.13",
+    "2019.2.14",
+]
 all_arch = ["amd64"]
 repo_types = {
     "main": "Officially supported software",

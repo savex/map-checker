@@ -198,7 +198,6 @@ class SaltNodes(Nodes):
             )
             # TODO: Use domain with biggest node count by default
             # or force it via config option
-            
         else:
             self.domain = _domains[0]
         logger_cli.info("-> {} nodes inactive".format(len(self.skip_list)))
@@ -652,7 +651,7 @@ class KubeNodes(Nodes):
         _k = self.env_config.kube_node_keypath
         _h = self.nodes[node]['internalip']
         _p = 22
-        if self.kube.is_local:
+        if self.kube.is_local or self.kube.config.ssh_direct:
             return None, self._get_ssh_shell(_h, _u, _k, _p, silent, piped)
         else:
             _fh = "localhost"

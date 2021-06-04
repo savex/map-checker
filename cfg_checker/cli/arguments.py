@@ -26,9 +26,15 @@ def add_global_arguments(parser):
         help="Use sudo for getting salt creds"
     )
     parser.add_argument(
+        '--ssh-direct',
+        action='store_true', default=False,
+        help="Force SSH to do direct connection instead of port forwarding"
+    )
+
+    parser.add_argument(
         '--force-no-key',
         action='store_true', default=False,
-        help="Use sudo for getting salt creds"
+        help="Force SSH to login with no key"
     )
     parser.add_argument(
         '--skip-nodes',
