@@ -455,8 +455,8 @@ class SaltCloudPackageChecker(CloudPackageChecker):
             config,
             force_tag=force_tag,
             exclude_keywords=[],
-            skip_list=None,
-            skip_list_file=None
+            skip_list=skip_list,
+            skip_list_file=skip_list_file
         )
 
 
@@ -474,6 +474,6 @@ class KubeCloudPackageChecker(CloudPackageChecker):
             config,
             force_tag=force_tag,
             exclude_keywords=[],
-            skip_list=None,
-            skip_list_file=None
+            skip_list=skip_list,
+            skip_list_file=skip_list_file
         )

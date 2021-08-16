@@ -54,8 +54,13 @@ node_status = {
 
 uknown_code = "unk"
 
-ENV_TYPE_KUBE = "salt"
-ENV_TYPE_KUBE = "kube"
+ENV_TYPE_GLOB = "MCP"
+ENV_TYPE_SALT = "SALT"
+ENV_TYPE_KUBE = "KUBE"
+ENV_TYPE_LINUX = "LINUX"
+ENV_LOCAL = "local"
+
+supported_envs = [ENV_TYPE_LINUX, ENV_TYPE_SALT, ENV_TYPE_KUBE]
 
 all_salt_roles_map = {
     "apt": "repository",

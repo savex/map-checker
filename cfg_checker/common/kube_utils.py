@@ -14,12 +14,14 @@ from cfg_checker.common.exception import InvalidReturnException, KubeException
 from cfg_checker.common.file_utils import create_temp_file_with_content
 from cfg_checker.common.other import utils, shell
 from cfg_checker.common.ssh_utils import ssh_shell_p
+from cfg_checker.common.const import ENV_LOCAL
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
 def _init_kube_conf_local(config):
     # Init kube library locally
+    _path = "local:{}".format(config.kube_config_path)
     try:
         kconfig.load_kube_config()
         if config.insecure:
@@ -38,7 +40,7 @@ def _init_kube_conf_local(config):
                 str(e)
             )
         )
-        return None, None
+        return None, None, _path
 
 
 def _init_kube_conf_remote(config):
@@ -60,7 +62,13 @@ def _init_kube_conf_remote(config):
         --header "Authorization: Bearer $TOKEN" --insecure
     """
     import yaml
-    if not config.kube_config_path:
+    _path = ''
+    if not config.env_name == ENV_LOCAL:
+        _path = "{}@{}:{}".format(
+            config.ssh_user,
+            config.ssh_host,
+            config.kube_config_path
+        )
         _c_data = ssh_shell_p(
             "sudo cat " + config.kube_config_path,
             config.ssh_host,
@@ -70,8 +78,12 @@ def _init_kube_conf_remote(config):
             use_sudo=config.ssh_uses_sudo,
         )
     else:
+        _path = "local:{}".format(config.kube_config_path)
         with open(config.kube_config_path, 'r') as ff:
             _c_data = ff.read()
+
+    if len(_c_data) < 1:
+        return None, None, _path
 
     _conf = yaml.load(_c_data, Loader=yaml.SafeLoader)
 
@@ -140,20 +152,22 @@ def _init_kube_conf_remote(config):
     # Create a ApiClient with our config
     _kube_api = kclient.ApiClient(_kube_conf)
 
-    return _kube_conf, _kube_api
+    return _kube_conf, _kube_api, _path
 
 
 class KubeApi(object):
     def __init__(self, config):
         self.config = config
-        self._init_kclient()
+        self.initialized = self._init_kclient()
         self.last_response = None
 
     def _init_kclient(self):
         # if there is no password - try to get local, if this available
-        logger_cli.debug("# Initializong Kube config...")
+        logger_cli.debug("... init kube config")
         if self.config.env_name == "local":
-            self.kConf, self.kApi = _init_kube_conf_local(self.config)
+            self.kConf, self.kApi, self.kConfigPath = _init_kube_conf_local(
+                self.config
+            )
             self.is_local = True
             # Load local config data
             if os.path.exists(self.config.kube_config_path):
@@ -166,8 +180,15 @@ class KubeApi(object):
                 )
                 self.yaml_conf = _c_data
         else:
-            self.kConf, self.kApi = _init_kube_conf_remote(self.config)
+            self.kConf, self.kApi, self.kConfigPath = _init_kube_conf_remote(
+                self.config
+            )
             self.is_local = False
+
+        if self.kConf is None or self.kApi is None:
+            return False
+        else:
+            return True
 
     def get_versions_api(self):
         # client.CoreApi().get_api_versions().versions

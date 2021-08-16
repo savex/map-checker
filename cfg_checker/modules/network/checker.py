@@ -67,6 +67,7 @@ class SaltNetworkChecker(NetworkChecker):
             skip_list_file=skip_list_file
         )
 
+
 class KubeNetworkChecker(NetworkChecker):
     def __init__(
         self,
