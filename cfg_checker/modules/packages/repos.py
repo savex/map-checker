@@ -135,11 +135,11 @@ class ReposInfo(object):
             return [], []
         a = page.text.splitlines()
         # Comprehension for dirs. Anchors for ends with '-'
-        _dirs = [l[l.index(_s)+6:l.index(_e)-1]
-                 for l in a if l.startswith(_a) and l.endswith('-')]
+        _dirs = [ll[ll.index(_s)+6:ll.index(_e)-1]
+                 for ll in a if ll.startswith(_a) and ll.endswith('-')]
         # Comprehension for files. Anchors ends with size
-        _files = [l[l.index(_s)+6:l.index(_e)]
-                  for l in a if l.startswith(_a) and not l.endswith('-')]
+        _files = [ll[ll.index(_s)+6:ll.index(_e)]
+                  for ll in a if ll.startswith(_a) and not ll.endswith('-')]
 
         return _dirs, _files
 
@@ -754,10 +754,6 @@ class RepoManager(object):
                                 _value = ""
                             else:
                                 _key, _value = _line.split(": ", 1)
-                            # _key = _line[:_line.index(':')]
-
-                            # _value = _line[_line.index(':')+1:]
-                            # _value = _value if _value[0] != ' ' else _value[1:]
                             _key = _key.lower()
                             _desc[_key] = _value
                     # save descriptions if needed

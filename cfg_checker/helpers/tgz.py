@@ -55,7 +55,7 @@ class TGZFile(object):
             with tarfile.open(self.basefile, "r:gz") as tgz:
                 _tgzitem = tgz.extractfile(tgz.getmember(name))
                 if decode:
-                    return _tgzitem.read().decode('utf-8') 
+                    return _tgzitem.read().decode('utf-8')
                 else:
                     return _tgzitem.read()
         else:

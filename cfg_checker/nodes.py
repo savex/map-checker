@@ -39,7 +39,7 @@ def _prepare_skipped_nodes(_names, skip_list, skip_list_file):
                     "\n".join(_invalid)
                 )
             )
-        
+
     # process wildcard, create node list out of mask
     if skip_list:
         _list = []

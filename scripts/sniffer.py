@@ -1,3 +1,8 @@
+"""
+This is a WIP script.
+Work is halted,
+due to incompatibility between Mac OS X and Linux on how to handle network
+"""
 import binascii
 import socket
 import struct
@@ -118,21 +123,22 @@ while count > 0:
     # Capture packets from network
     pkt = s.recvfrom(65565)
 
-    print "\n\n=== [+] ------------ Ethernet Header----- [+]"
+    print("\n\n=== [+] ------------ Ethernet Header----- [+]")
 
     # print data on terminal
     for i in u.eth_header(pkt[0][0:14]).items():
         a, b = i
-        print "{} : {} | ".format(a, b),
-    print "\n=== [+] ------------ IP Header ------------[+]"
+        print("{} : {} | ".format(a, b))
+    print("\n=== [+] ------------ IP Header ------------[+]")
     for i in u.ip_header(pkt[0][14:34]).items():
         a, b = i
-        print "{} : {} | ".format(a, b),
-    print "\n== [+] ------------ Tcp Header ----------- [+]"
+        print("{} : {} | ".format(a, b))
+    print("\n== [+] ------------ Tcp Header ----------- [+]")
+
     for i in u.tcp_header(pkt[0][34:54]).items():
         a, b = i
-        print "{} : {} | ".format(a, b),
-    print "\n===== Data ===="
-    print pkt[0][54:]
-    print "\n======="
-    print pkt[1:]
+        print("{} : {} | ".format(a, b))
+    print("\n===== Data ====")
+    print(pkt[0][54:])
+    print("\n=======")
+    print(pkt[1:])
