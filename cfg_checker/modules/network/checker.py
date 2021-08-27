@@ -75,7 +75,7 @@ class KubeNetworkChecker(NetworkChecker):
         skip_list=None,
         skip_list_file=None
     ):
-        super(SaltNetworkChecker, self).__init__()
+        super(KubeNetworkChecker, self).__init__()
         self.mapper = KubeNetworkMapper(
             config,
             errors_class=self.errors,

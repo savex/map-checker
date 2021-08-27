@@ -813,7 +813,7 @@ class KubeNodes(Nodes):
         self.not_responded = []
         _results = {}
         logger_cli.debug(
-            "...running '{}' on active nodes, {} worker threads".format(
+            "... running '{}' on active nodes, {} worker threads".format(
                 script_filename,
                 self.env_config.threads
             )
@@ -887,7 +887,7 @@ class KubeNodes(Nodes):
         if not _folder_exists:
             _sh.do("mkdir " + _folder)
         logger_cli.debug(
-            "...create data on node '{}':'{}'".format(node, _target_path)
+            "... create data on node '{}':'{}'".format(node, _target_path)
         )
         _code, _r, _e = _sh.scp(
             _source_path,

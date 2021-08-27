@@ -66,7 +66,7 @@ class ModelComparer(object):
                 # logger.warning("WARN: empty file '{}'".format(fname))
                 _yaml = {}
             else:
-                logger.debug("...loaded YAML '{}' ({}b)".format(fname, _size))
+                logger.debug("... loaded YAML '{}' ({}b)".format(fname, _size))
             return _yaml
         except yaml.YAMLError as exc:
             logger_cli.error(exc)

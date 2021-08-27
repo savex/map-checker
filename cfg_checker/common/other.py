@@ -16,7 +16,7 @@ pkg_dir = os.path.abspath(pkg_dir)
 
 # 'Dirty' and simple way to execute piped cmds
 def piped_shell(command):
-    logger_cli.debug("...cmd:'{}'".format(command))
+    logger_cli.debug("... cmd:'{}'".format(command))
     _code, _out = subprocess.getstatusoutput(command)
     if _code:
         logger_cli.error("Non-zero return code: {}, '{}'".format(_code, _out))
@@ -25,7 +25,7 @@ def piped_shell(command):
 
 # 'Proper way to execute shell
 def shell(command):
-    logger_cli.debug("...cmd:'{}'".format(command))
+    logger_cli.debug("... cmd:'{}'".format(command))
     _ps = subprocess.Popen(
         command.split(),
         stdout=subprocess.PIPE,
