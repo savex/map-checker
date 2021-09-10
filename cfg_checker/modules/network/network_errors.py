@@ -12,6 +12,7 @@ class NetworkErrors(ErrorIndex):
     NET_MTU_EMPTY = next(_c)
     NET_NO_RC_IF_STATUS = next(_c)
     NET_DUPLICATE_IF = next(_c)
+    NET_DUPLICATE_IP = next(_c)
     NET_SUBNET_INTERSECT = next(_c)
     NET_MASK_MISMATCH = next(_c)
     NET_NODE_NON_RESPONSIVE = next(_c)
@@ -41,6 +42,10 @@ class NetworkErrors(ErrorIndex):
         self.add_error_type(
             self.NET_DUPLICATE_IF,
             "Duplicate interface specified"
+        )
+        self.add_error_type(
+            self.NET_DUPLICATE_IP,
+            "Duplicate ip address used on the subnet"
         )
         self.add_error_type(
             self.NET_SUBNET_INTERSECT,

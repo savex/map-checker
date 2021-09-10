@@ -46,6 +46,14 @@ def init_parser(_parser):
         help="Print error details after summary"
     )
 
+    net_check_parser.add_argument(
+        '--skip-ifs',
+        metavar='skip_ifs', default="docker",
+        help="String with keywords to skip networks which has interfaces "
+        "names with keywords as substrings. Example: 'eno' keyword will "
+        "cause to skip interface named 'eno1np0'. Example: 'docker'"
+    )
+
     net_report_parser = net_subparsers.add_parser(
         'report',
         help="Generate network check report"
@@ -101,6 +109,15 @@ def do_check(args, config):
         args,
         config
     )
+    # prepare skip keywords
+    _skip_ifs_keywords = []
+    for _str in args.skip_ifs.split(","):
+        _skip_ifs_keywords.append(_str)
+    logger_cli.info(
+        "-> Interface keywords skip list is '{}'".format(
+            ", ".join(_skip_ifs_keywords)
+        )
+    )
     # Start command
     logger_cli.info("# Network check to console")
     _skip, _skip_file = args_utils.get_skip_args(args)
@@ -110,7 +127,7 @@ def do_check(args, config):
         skip_list=_skip,
         skip_list_file=_skip_file
     )
-    netChecker.check_networks()
+    netChecker.check_networks(skip_keywords=_skip_ifs_keywords)
 
     # save what was collected
     netChecker.errors.save_iteration_data()
@@ -199,10 +216,22 @@ def do_list(args, config):
         logger_cli.info("\n".join(_s))
 
     runtime = _map.map_network(_map.RUNTIME)
-    _s = [str(_n) for _n in runtime.keys()]
     logger_cli.info("\n# Runtime networks list")
-    logger_cli.info("\n".join(_s))
-
+    for _net, _nodes in runtime.items():
+        _names = set()
+        _mtus = set()
+        for _node_name, _interfaces in _nodes.items():
+            for _if in _interfaces:
+                _names.add(_if["name"])
+                _mtus.add(_if["mtu"])
+        logger_cli.info(
+            "{:21}: {}, {}".format(
+                str(_net),
+                "/".join(list(_names)),
+                "/".join(list(_mtus))
+            )
+        )
+    # Done
     return
 
 
