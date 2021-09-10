@@ -694,12 +694,13 @@ class KubeNodes(Nodes):
         _h = self.nodes[node]['internalip']
         _p = 22
         if self.kube.is_local or self.kube.config.ssh_direct:
-            return None,
-            self._get_ssh_shell(
+            logger.debug("Getting shell with no port forward")
+            return [None, self._get_ssh_shell(
                 _h, _u, _k, _p, silent, piped,
                 timeout=self.kube.config.ssh_connect_timeout
-            )
+            )]
         else:
+            logger.debug("Getting shell with with forward")
             _fh = "localhost"
             _p = 10022 if not fport else fport
             _pfwd = PortForward(
@@ -720,7 +721,7 @@ class KubeNodes(Nodes):
                 piped,
                 timeout=self.kube.config.ssh_connect_timeout
             )
-            return _pfwd, _ssh
+            return [_pfwd, _ssh]
 
     def execute_script_on_node(self, node, script_filename, args=[]):
         # Prepare path
