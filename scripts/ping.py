@@ -140,10 +140,15 @@ elif len(sys.argv) < 3:
                 _packets[_node] = _t
         _threaded_out = pool.map(do_ping, _param_map)
         for _out in _threaded_out:
+            if sys.version_info[0] > 2:
+                # in python3 stdout will be a bytes object
+                _out['stdout'] = _out['stdout'].decode('utf-8')
+                _out['stderr'] = _out['stderr'].decode('utf-8')
             if isinstance(_packets[_out["tgt_host"]], dict):
                 _packets[_out["tgt_host"]] = _out
             elif isinstance(_packets[_out["tgt_host"]], list):
                 _packets[_out["tgt_host"]][_out["ip_index"]] = _out
+        # dump
         sys.stdout.write(json.dumps(_packets))
     else:
         # IP given

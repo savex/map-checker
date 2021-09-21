@@ -39,7 +39,7 @@ setup(
     author_email="osavatieiev@mirantis.com",
     classifiers=[
         "Programming Language :: Python",
-        "Programming Language :: Python :: 2.7"
+        "Programming Language :: Python :: 3.6"
     ],
     keywords="QA, openstack, salt, config, reclass",
     entry_points=entry_points,
