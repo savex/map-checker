@@ -32,6 +32,21 @@
             }
             items[0].className += " active";
 
+            // Process all row_buttons
+            var coll = document.getElementsByClassName("row_button");
+            var i;
+            
+            for (i = 0; i < coll.length; i++) {
+            coll[i].addEventListener("click", function() {
+                this.classList.toggle("row_active");
+                var content = this.nextElementSibling;
+                if (content.style.maxHeight){
+                    content.style.maxHeight = null;
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } 
+                });
+            }        
         }
         function openBar(evt, barName) {
             // Declare all variables

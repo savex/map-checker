@@ -1043,7 +1043,7 @@ class KubeNodes(Nodes):
         logger_cli.error("Timed out waiting for Daemonset to be ready")
         return False
 
-    def exec_on_target_pod(self, pod_name, script_filename, args=None):
+    def exec_script_on_target_pod(self, pod_name, script_filename, args=None):
         """
         Run script from configmap on target pod assuming it is present
         """
@@ -1060,6 +1060,18 @@ class KubeNodes(Nodes):
             _cmd,
             pod_name,
             self._namespace,
+            strict=True
+        )
+        return _result
+
+    def exec_cmd_on_target_pod(self, pod_name, ns, command_str):
+        """
+        Run script from configmap on target pod assuming it is present
+        """
+        _result = self.kube.exec_on_target_pod(
+            command_str,
+            pod_name,
+            ns,
             strict=True
         )
         return _result
