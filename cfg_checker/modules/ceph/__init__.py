@@ -98,8 +98,8 @@ def do_info(args, config):
     # ceph_info.load_info()
     # end debug
 
-    ceph_info.print_summary()
     ceph_info.generate_archive(_tgzfile)
+    ceph_info.print_summary()
 
     return
 
