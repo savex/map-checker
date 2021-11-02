@@ -69,6 +69,14 @@ def init_parser(_parser):
         help="HTML filename to save report"
     )
 
+    net_report_parser.add_argument(
+        '--skip-ifs',
+        metavar='skip_ifs', default="docker",
+        help="String with keywords to skip networks which has interfaces "
+        "names with keywords as substrings. Example: 'eno' keyword will "
+        "cause to skip interface named 'eno1np0'. Example: 'docker'"
+    )
+
     net_ping_parser = net_subparsers.add_parser(
         'ping',
         help="Ping all nodes with each other using network CIDR"
@@ -149,12 +157,21 @@ def do_report(args, config):
     # Network Report
     # Check if there is supported env found
     _env = args_utils.check_supported_env(
-        [ENV_TYPE_SALT],
+        [ENV_TYPE_SALT, ENV_TYPE_KUBE],
         args,
         config
     )
     # Start command
     logger_cli.info("# Network report (check, node map)")
+
+    _skip_ifs_keywords = []
+    for _str in args.skip_ifs.split(","):
+        _skip_ifs_keywords.append(_str)
+    logger_cli.info(
+        "-> Interface keywords skip list is '{}'".format(
+            ", ".join(_skip_ifs_keywords)
+        )
+    )
 
     _filename = args_utils.get_arg(args, 'html')
     _skip, _skip_file = args_utils.get_skip_args(args)
@@ -164,7 +181,7 @@ def do_report(args, config):
         skip_list=_skip,
         skip_list_file=_skip_file
     )
-    netChecker.check_networks(map=False)
+    netChecker.check_networks(skip_keywords=_skip_ifs_keywords, map=False)
 
     # save what was collected
     netChecker.errors.save_iteration_data()

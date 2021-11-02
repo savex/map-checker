@@ -5,3 +5,5 @@ requests
 ipaddress
 configparser
 kubernetes
+gevent
+falcon

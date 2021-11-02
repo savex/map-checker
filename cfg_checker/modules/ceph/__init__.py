@@ -86,10 +86,6 @@ def do_info(args, config):
     ceph_info = info.KubeCephInfo(config)
 
     logger_cli.info("# Collecting Ceph cluster information")
-    logger_cli.warning(
-        "\nWARNING: 'ceph info' has 'Work in progress' status!\n"
-    )
-
     ceph_info.gather_info()
 
     # Debug, enable if needed to debug report generation
@@ -110,9 +106,6 @@ def do_report(args, config):
     args_utils.check_supported_env(ENV_TYPE_KUBE, args, config)
     _filename = args_utils.get_arg(args, 'html')
     logger_cli.info("# Ceph cluster Configuration report")
-    logger_cli.warning(
-        "\nWARNING: 'ceph info' has 'Work in progress' status!\n"
-    )
 
     # _class = _selectClass(_env)
     ceph_info = info.KubeCephInfo(config)

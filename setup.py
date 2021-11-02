@@ -19,7 +19,10 @@ dependencies = [
     'jinja2',
     'requests',
     'ipaddress',
-    'configparser'
+    'configparser',
+    'kubernetes',
+    'gevent',
+    'falcon'
 ]
 
 entry_points = {
@@ -27,21 +30,22 @@ entry_points = {
         "mcp-checker = cfg_checker.cfg_check:config_check_entrypoint",
         "mcp-pkg = cfg_checker.cli.packages:entrypoint",
         "mcp-net = cfg_checker.cli.network:entrypoint",
-        "cmp-reclass = cfg_checker.cli.reclass:entrypoint"
+        "cmp-reclass = cfg_checker.cli.reclass:entrypoint",
+        "checker-agent = cfg_checker.agent.cfg_agent:entrypoint"
     ]
 }
 
 
 setup(
     name="mcp-checker",
-    version="0.41a",
+    version="0.6",
     author="Alex Savatieiev",
     author_email="osavatieiev@mirantis.com",
     classifiers=[
         "Programming Language :: Python",
         "Programming Language :: Python :: 3.6"
     ],
-    keywords="QA, openstack, salt, config, reclass",
+    keywords="QA, openstack, kubernetes, salt, config, reclass, networking, ceph",
     entry_points=entry_points,
     url="",
     packages=find_packages(),
@@ -53,6 +57,6 @@ setup(
     install_requires=dependencies,
     data_files=DATA,
     license="Apache Licence, version 2",
-    description="MCP Checker tool. For best results use on MCP deployments",
+    description="MCP/MCC/MOS Checker tool. For use only on Mirantis product deployments",
     long_description=README
 )

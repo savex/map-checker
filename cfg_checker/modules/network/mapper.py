@@ -798,10 +798,11 @@ class KubeNetworkMapper(NetworkMapper):
         _daemonset = self.get_daemonset()
         logger_cli.info("-> Running script on daemonset")
         # exec script on all pods in daemonset
-        _result = self.master.execute_script_on_daemon_set(
+        _result = self.master.execute_cmd_on_daemon_set(
             _daemonset,
             script,
-            args=args
+            args=args,
+            is_script=True
         )
 
         # delete daemonset
