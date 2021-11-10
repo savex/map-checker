@@ -1267,3 +1267,44 @@ class KubeNodes(Nodes):
                 data[target_key] = None
             else:
                 data[target_key] = _result[node]
+
+    def prepare_benchmark_agent(self, index, path, sc, size, template):
+        # Load pod template
+        _yaml_file = os.path.join(pkg_dir, 'templates', template)
+        logger_cli.debug("... loading template '{}'".format(_yaml_file))
+        _pod = {}
+        with open(_yaml_file) as podFile:
+            _pod = yaml.load(podFile, Loader=yaml.SafeLoader)
+
+        # set namings
+        _n = "cfgagent-{:02}".format(index)
+        _pvc_n = "cfgagent-pvc-{:02}".format(index)
+        _pv_n = "cfgagent-pv-{:02}".format(index)
+
+        _pod["metadata"]["name"] = _n
+        _pod["metadata"]["labels"]["name"] = _n
+        # replace volumeMounts
+        for _c in _pod["spec"]["containers"]:
+            for _mnt in _c["volumeMounts"]:
+                if "placeholder" in _mnt["name"]:
+                    _mnt["name"] = _pv_n
+                    _mnt["mountPath"] = path
+        # replace claim
+        for _v in _pod["spec"]["volumes"]:
+            if "placeholder" in _v["name"]:
+                _v["name"] = _pv_n
+                _v["persistentVolumeClaim"]["claimName"] = _pvc_n
+
+        # init volume resources
+        _pv_object = self.kube.init_pv_resource(_pv_n, sc, size, path)
+        _pv = self.kube.prepare_pv(_pv_object)
+        _pvc_object = self.kube.init_pvc_resource(_pvc_n, sc, size)
+        _pvc = self.kube.prepare_pvc(_pvc_object)
+
+        # start pod
+        _pod = self.kube.prepare_pod_from_yaml(_pod)
+
+        return _pod, _pv, _pvc
+
+    def expose_benchmark_agent(self, agent):
+        return self.kube.expose_pod_port(agent, 8765)

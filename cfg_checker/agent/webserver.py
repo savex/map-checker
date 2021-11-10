@@ -165,7 +165,7 @@ class Api:
                     )
                 return
         else:
-            _resp(falcon.HTTP_400, "Empty request body")
+            _resp(resp, falcon.HTTP_400, "Empty request body")
 
 
 class Index:

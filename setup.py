@@ -38,14 +38,15 @@ entry_points = {
 
 setup(
     name="mcp-checker",
-    version="0.6",
+    version="0.61",
     author="Alex Savatieiev",
     author_email="osavatieiev@mirantis.com",
     classifiers=[
         "Programming Language :: Python",
         "Programming Language :: Python :: 3.6"
     ],
-    keywords="QA, openstack, kubernetes, salt, config, reclass, networking, ceph",
+    keywords="QA, openstack, kubernetes, salt, config, "
+             "reclass, networking, ceph",
     entry_points=entry_points,
     url="",
     packages=find_packages(),
@@ -57,6 +58,7 @@ setup(
     install_requires=dependencies,
     data_files=DATA,
     license="Apache Licence, version 2",
-    description="MCP/MCC/MOS Checker tool. For use only on Mirantis product deployments",
+    description="MCP/MCC/MOS Checker tool. "
+                "For use only on Mirantis product deployments",
     long_description=README
 )
