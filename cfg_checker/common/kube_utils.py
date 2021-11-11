@@ -264,7 +264,7 @@ class KubeRemote(KubeApi):
 
         return None
 
-    def wait_for(self, _func, phase, *args, **kwargs):
+    def wait_for_phase_on_start(self, _func, phase, *args, **kwargs):
         w = watch.Watch()
         start_time = time()
         for event in w.stream(_func, *args, **kwargs):
@@ -282,6 +282,16 @@ class KubeRemote(KubeApi):
             if event["type"] == "DELETED":
                 # Pod was deleted while we were waiting for it to start.
                 logger_cli.debug("... deleted before started")
+                w.stop()
+                return
+
+    def wait_for_event(self, _func, event, *args, **kwargs):
+        w = watch.Watch()
+        for event in w.stream(_func, *args, **kwargs):
+            # event.type: ADDED, MODIFIED, DELETED
+            if event["type"] == event:
+                # Pod was deleted while we were waiting for it to start.
+                logger_cli.debug("... got {} event".format(event["type"]))
                 w.stop()
                 return
 
@@ -752,14 +762,7 @@ class KubeRemote(KubeApi):
         )
 
     def prepare_pv(self, pv_object):
-        def _list_pv():
-            return self.CoreV1.list_persistent_volume(
-                label_selector='name={}'.format(pv_object.metadata.name)
-            )
-        _existing = self.safe_get_item_by_name(
-            _list_pv(),
-            pv_object.metadata.name
-        )
+        _existing = self.get_pv_by_name(pv_object.metadata.name)
         if _existing is not None:
             self.CoreV1.replace_persistent_volume(
                 pv_object.metadata.name,
@@ -768,35 +771,23 @@ class KubeRemote(KubeApi):
         else:
             self.CoreV1.create_persistent_volume(pv_object)
 
-        _timeout = 60
-        while _timeout > 0:
-            _t = _list_pv()
-            for item in _t.items:
-                if item.status.phase in ["Available", "Bound"]:
-                    return item
-            sleep(1)
-            _timeout -= 1
-        raise CheckerException(
-            "Timed out creating PV '{}'".format(
-                pv_object.metadata.name
-            )
+        return self.wait_for_phase(
+            "pv",
+            pv_object.metadata.name,
+            None,
+            ["Available", "Bound"]
         )
 
     def prepare_pvc(self, pvc_object):
-        def _list_pvc():
-            return self.CoreV1.list_namespaced_persistent_volume_claim(
-                pvc_object.metadata.namespace,
-                label_selector='name={}'.format(pvc_object.metadata.name)
-            )
-        _existing = self.safe_get_item_by_name(
-            _list_pvc(),
-            pvc_object.metadata.name
+        _existing = self.get_pvc_by_name_and_ns(
+            pvc_object.metadata.name,
+            pvc_object.metadata.namespace
         )
         if _existing is not None:
             _size_r = pvc_object.spec.resources.requests["storage"]
             _size_e = _existing.spec.resources.requests["storage"]
-            logger_cli.warn(
-                "WARNING: Found PVC '{}/{}' with {}. Requested: {}'".format(
+            logger_cli.info(
+                "-> Found PVC '{}/{}' with {}. Requested: {}'".format(
                     pvc_object.metadata.namespace,
                     pvc_object.metadata.name,
                     _size_e,
@@ -817,36 +808,89 @@ class KubeRemote(KubeApi):
                 pvc_object
             )
 
-        _timeout = 60
-        while _timeout > 0:
-            _t = _list_pvc()
-            for item in _t.items:
-                if item.status.phase in ["Available", "Bound"]:
-                    return item
+        return self.wait_for_phase(
+            "pvc",
+            pvc_object.metadata.name,
+            pvc_object.metadata.namespace,
+            ["Available", "Bound"]
+        )
+
+    def get_pod_by_name_and_ns(self, name, ns):
+        return self.safe_get_item_by_name(
+            self.CoreV1.list_namespaced_pod(
+                ns,
+                label_selector='name={}'.format(name)
+            ),
+            name
+        )
+
+    def get_svc_by_name_and_ns(self, name, ns):
+        return self.safe_get_item_by_name(
+            self.CoreV1.list_namespaced_service(
+                ns,
+                label_selector='name={}'.format(name)
+            ),
+            name
+        )
+
+    def get_pvc_by_name_and_ns(self, name, ns):
+        return self.safe_get_item_by_name(
+            self.CoreV1.list_namespaced_persistent_volume_claim(
+                ns,
+                label_selector='name={}'.format(name)
+            ),
+            name
+        )
+
+    def get_pv_by_name(self, name):
+        return self.safe_get_item_by_name(
+            self.CoreV1.list_persistent_volume(
+                label_selector='name={}'.format(name)
+            ),
+            name
+        )
+
+    def wait_for_phase(self, ttype, name, ns, phase_list, timeout=120):
+        logger_cli.debug(
+            "... waiting '{}'s until {} is '{}'".format(
+                timeout,
+                ttype,
+                ", ".join(phase_list)
+            )
+        )
+        while timeout > 0:
+            if ttype == "pod":
+                _t = self.get_pod_by_name_and_ns(name, ns)
+            elif ttype == "svc":
+                _t = self.get_svc_by_name_and_ns(name, ns)
+            elif ttype == "pvc":
+                _t = self.get_pvc_by_name_and_ns(name, ns)
+            elif ttype == "pv":
+                _t = self.get_pv_by_name(name)
+            if "Terminated" in phase_list and not _t:
+                if ns:
+                    _s = "... {} {}/{} not found".format(ttype, ns, name)
                 else:
-                    logger_cli.debug(
-                        "... pvcstatus: '{}', {} sec left".format(
-                            item.status.phase,
-                            _timeout
-                        )
-                    )
-            sleep(5)
-            _timeout -= 5
+                    _s = "... {} '{}' not found".format(ttype, name)
+                logger_cli.debug(_s)
+                return None
+            logger_cli.debug("... {} is '{}'".format(ttype, _t.status.phase))
+            if _t.status.phase in phase_list:
+                return _t
+            sleep(2)
+            timeout -= 2
         raise CheckerException(
-            "Timed out creating PVC '{}'".format(
-                pvc_object.metadata.name
+            "Timed out waiting for {} '{}' in '{}'".format(
+                ttype,
+                name,
+                ", ".join(ttype)
             )
         )
 
     def prepare_pod_from_yaml(self, pod_yaml):
-        def _list_pod():
-            return self.CoreV1.list_namespaced_pod(
-                pod_yaml['metadata']['namespace'],
-                label_selector='name={}'.format(pod_yaml['metadata']['name'])
-            )
-        _existing = self.safe_get_item_by_name(
-            _list_pod(),
-            pod_yaml['metadata']['name']
+        _existing = self.get_pod_by_name_and_ns(
+            pod_yaml['metadata']['name'],
+            pod_yaml['metadata']['namespace']
         )
         if _existing is not None:
             logger_cli.warn(
@@ -861,36 +905,22 @@ class KubeRemote(KubeApi):
                 pod_yaml['metadata']['namespace'],
                 pod_yaml
             )
-        _timeout = 120
-        logger_cli.debug("... waiting '{}'s for pod to start".format(_timeout))
-        while _timeout > 0:
-            _t = _list_pod()
-            for item in _t.items:
-                logger_cli.debug("... pod is '{}'".format(item.status.phase))
-                if item.status.phase in ["Running"]:
-                    return item
-            sleep(2)
-            _timeout -= 2
-        raise CheckerException(
-            "Timed out creating pod '{}'".format(
-                pod_yaml['metadata']['name']
-            )
+        return self.wait_for_phase(
+            "pod",
+            pod_yaml['metadata']['name'],
+            pod_yaml['metadata']['namespace'],
+            ["Running"]
         )
 
     def expose_pod_port(self, pod_object, port, ns="qa-space"):
-        def _list_svc():
-            return self.CoreV1.list_namespaced_service(
-                pod_object.metadata.namespace,
-                label_selector='name={}'.format(pod_object.metadata.name)
-            )
-        _existing = self.safe_get_item_by_name(
-            _list_svc(),
-            pod_object.metadata.name
+        _existing = self.get_svc_by_name_and_ns(
+            pod_object.metadata.name,
+            pod_object.metadata.namespace
         )
         if _existing is not None:
             # TODO: Check port number?
-            logger_cli.warn(
-                "WARNING: Pod already exposed '{}/{}:{}'. Reusing.".format(
+            logger_cli.info(
+                "-> Pod already exposed '{}/{}:{}'. Reusing.".format(
                     pod_object.metadata.namespace,
                     pod_object.metadata.name,
                     port

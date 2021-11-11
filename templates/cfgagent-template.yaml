@@ -11,7 +11,7 @@ spec:
     - checker-agent
     imagePullPolicy: IfNotPresent
     name: cfgagent-pod
-    image: savex13/cfg-checker-agent:0.6
+    image: savex13/cfg-checker-agent:0.61
     volumeMounts:
     - mountPath: /cephvol
       name: cfgagent-pv-placeholder
