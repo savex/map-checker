@@ -893,8 +893,8 @@ class KubeRemote(KubeApi):
             pod_yaml['metadata']['namespace']
         )
         if _existing is not None:
-            logger_cli.warn(
-                "WARNING: Found pod '{}/{}'. Reusing.".format(
+            logger_cli.info(
+                "-> Found pod '{}/{}'. Reusing.".format(
                     pod_yaml['metadata']['namespace'],
                     pod_yaml['metadata']['name']
                 )

@@ -1357,3 +1357,21 @@ class KubeNodes(Nodes):
                 self.kube.wait_for_phase(res_type, name, None, ["Terminated"])
 
         return True
+
+    def get_resource_phase_by_name(self, typ, name, ns="qa-space"):
+        if typ == "pod":
+            _t = self.kube.get_pod_by_name_and_ns(name, ns)
+        elif typ == "svc":
+            _t = self.kube.get_svc_by_name_and_ns(name, ns)
+        elif typ == "pvc":
+            _t = self.kube.get_pvc_by_name_and_ns(name, ns)
+        elif typ == "pv":
+            _t = self.kube.get_pv_by_name(name)
+        else:
+            logger_cli.error("ERROR: '{}' is not supported yet".format(typ))
+            return None
+
+        if _t:
+            return _t.status.phase
+        else:
+            return None

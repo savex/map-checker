@@ -27,9 +27,8 @@ def get_skip_args(args):
 
 
 def get_arg(args, str_arg, nofail=False):
-    _attr = getattr(args, str_arg)
-    if _attr:
-        return _attr
+    if hasattr(args, str_arg):
+        return getattr(args, str_arg)
     else:
         if nofail:
             return None

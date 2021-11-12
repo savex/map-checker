@@ -100,8 +100,9 @@ class Api:
         # Handle actions
         logger.info("Getting media")
         try:
-            _m = req.get_media(default_when_empty={})
-        except falcon.MediaMalformedError:
+            _m = req.stream.read()
+            _m = json.loads(_m)
+        except json.JSONDecodeError:
             _msg = "Incorrect input data"
             logger.error(_msg)
             _resp(resp, falcon.HTTP_400, _msg)

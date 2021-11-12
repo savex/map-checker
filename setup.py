@@ -38,7 +38,7 @@ entry_points = {
 
 setup(
     name="mcp-checker",
-    version="0.62",
+    version="0.63",
     author="Alex Savatieiev",
     author_email="osavatieiev@mirantis.com",
     classifiers=[
