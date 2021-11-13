@@ -158,6 +158,7 @@ class Api:
                         logger.info("getting results for '{}'".format(_time))
                         resp.status = falcon.HTTP_200
                         resp.content_type = "application/json"
+                        # TODO: get timeline too?
                         resp.text = json.dumps({_time: _a(_time)})
                     elif _action == 'do_singlerun':
                         logger.info("executing single run")
