@@ -884,7 +884,7 @@
             <td class="dev_param centered">Smart Status</td>
             <td class="dev_param centered">Smart data</td>
         </tr>
-        {% for _d, _p in dh.items() | sort(attribute='0') %}
+        {% for _d, _p in dh.items() | sort(attribute='0') if _p %}
         <tr class="node">
             <td class="dev_name">
                 <div class="text">{{ _p['model_name'] }}, {{ _p['serial_number'] }}</div><br>

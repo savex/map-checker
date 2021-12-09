@@ -444,7 +444,7 @@
             </div>
             <table style="table-layout: auto;"><tbody>
                 {% for agent,ag_result in dt["agents"].items() %}
-                {% set j = ag_result[time]["jobs"][0] %}
+                {% set j = ag_result["jobs"][0] %}
                 <tr>
                     <td class="status">{{ time }}</td>
                     <td class="status">{{ agent }}</td>
