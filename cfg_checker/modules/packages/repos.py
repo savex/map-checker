@@ -332,7 +332,11 @@ class ReposInfo(object):
 
             _progress.end()
             _name = _label + ext
-            _repotgz.add_file(_name, buf=json.dumps(_repo, indent=2))
+            _repotgz.add_file(
+                _name,
+                buf=json.dumps(_repo, indent=2),
+                replace=True
+            )
             logger_cli.info(
                 "-> archive '{}' updated with '{}'".format(
                     self._repofile,
