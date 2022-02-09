@@ -165,7 +165,8 @@ def init_parser(_parser):
     ceph_bench_parser.add_argument(
         '--offset-increment',
         metavar="offset_increment", default="500M",
-        help="Offset to be used in 'read' and 'write' modes if multiple jobs used"
+        help="Offset to be used in 'read' and 'write' modes if multiple jobs "
+             "used"
         "Default: '500M'"
     )
 
@@ -184,6 +185,7 @@ def do_info(args, config):
 
     logger_cli.info("# Collecting Ceph cluster information")
     ceph_info.gather_info()
+    ceph_info.gather_osd_configs()
 
     # Debug, enable if needed to debug report generation
     # without actuall data collecting each time
@@ -211,6 +213,7 @@ def do_report(args, config):
     # ceph_info.load_info()
     # end debug
     ceph_info.gather_info()
+    ceph_info.gather_osd_configs()
     ceph_info.get_transposed_latency_table()
     ceph_info.get_latest_health_readout()
     ceph_info.create_html_report(_filename)

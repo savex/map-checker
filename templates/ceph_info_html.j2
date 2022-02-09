@@ -84,6 +84,8 @@
         }
         
         .row_content {
+			font-family: "LaoSangamMN", Monaco, monospace;
+			font-size: 0.8em;
             padding: 0 18px;
             background-color: white;
             max-height: 0;
@@ -134,6 +136,13 @@
         td > .meta_group {
             display: inline-block;
             grid-template-columns: repeat(4, auto);
+            padding-left: 0px;
+            padding-right: 0px;
+            margin: 1px;
+        }
+        td > .osdconf_group {
+            display: inline-block;
+            grid-template-columns: repeat(3, auto);
             padding-left: 0px;
             padding-right: 0px;
             margin: 1px;
@@ -218,6 +227,9 @@
         .lat_apply { border-color: #a0c0c0; background-color: rgb(255, 250, 250); text-align: left;  width: 35px}
         .meta_name { border-color: #c4b890; background-color: #e7dbb6; text-align: left; width: 150px;}
         .meta_value { border-color: #c6c3ba;background-color: #d4d4d4; text-align: left; width: 480px;}
+        .conf_name { border-color: #c4b890; background-color: #e7dbb6; text-align: left; width: 295px; word-break: break-all;}
+        .conf_value { border-color: #c6c3ba;background-color: #d4d4d4; text-align: left; width: 280px; word-break: break-all;}
+        .conf_source { border-color: #c6c3ba;background-color: #a4a4a4; text-align: left; width: 50px;}
 
         .map_grid {
             display: grid;
@@ -334,6 +346,7 @@
         <button class="bar-item" onclick="openBar(event, 'status')">Status</button>
         <button class="bar-item" onclick="openBar(event, 'latency')">Latency</button>
         <button class="bar-item" onclick="openBar(event, 'crush')">CRUSH Map</button>
+        <button class="bar-item" onclick="openBar(event, 'osdconf')">OSD Conf</button>
         <button class="bar-item" onclick="openBar(event, 'mondump')">Monitors</button>
         <button class="bar-item" onclick="openBar(event, 'df')">Pools</button>
         <button class="bar-item" onclick="openBar(event, 'dfrados')">Rados</button>
@@ -627,6 +640,46 @@
             </td></tr>
         </tbody></table>
     </div>
+</div>
+{% endmacro %}
+
+<!-- OSD Configuration -->
+{% macro osdconf_page(info, id_label) %}
+<div id="{{ id_label }}" class="barcontent">
+    <h5>{{ caller() }}</h5>
+    <hr>
+    {% set cbase = info["osd_config_data"]["data"]["common"] %}
+    {% set cuniq = info["osd_config_data"]["data"]["uniq"] %}
+    <button type="button" class="row_button">{{ cbase | length }} common configuration values</button>
+    <div class="row_content">
+        <table class="ceph_status"><tbody>
+            <tr><td class="metadata">
+            {% for tname, tdata in cbase.items() %}
+                <div class="osdconf_group">
+                    <div class="item conf_name">{{ tname }}</div>
+                    <div class="item conf_value">{{ tdata["value"] }}</div>
+                    <div class="item conf_source">{{ tdata["source"] }}</div>
+                </div>
+            {% endfor %}
+            </td></tr>
+        </tbody></table>
+    </div>
+    {% for osdname in cuniq.keys() | sort %}
+    <button type="button" class="row_button">{{ osdname }}: {{ cuniq[osdname] | length }} uniq values</button>
+    <div class="row_content">
+        <table class="ceph_status"><tbody>
+            <tr><td class="metadata">
+            {% for tname, tdata in cuniq[osdname].items() %}
+                <div class="osdconf_group">
+                    <div class="item conf_name">{{ tname }}</div>
+                    <div class="item conf_value">{{ tdata["value"] }}</div>
+                    <div class="item conf_source">{{ tdata["source"] }}</div>
+                </div>
+            {% endfor %}
+            </td></tr>
+        </tbody></table>
+    </div>
+    {% endfor %}
 </div>
 {% endmacro %}
 
@@ -940,6 +993,10 @@
 
 {% call crush_page(info, "crush") %}
     CRUSH map
+{% endcall %}
+
+{% call osdconf_page(info, "osdconf") %}
+    OSD configs
 {% endcall %}
 
 {% call latency_page(info['osd_latency_data'], "latency") %}
