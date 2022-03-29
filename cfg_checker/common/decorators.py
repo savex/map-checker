@@ -1,5 +1,5 @@
 # Author: https://gist.github.com/FBosler/be10229aba491a8c912e3a1543bbc74e
-# Updated to fit current framework by Alex Savatieiev
+# Updated to fit current framework by Alex Savatieiev (a.savex@gmail.com)
 from functools import wraps
 import time
 

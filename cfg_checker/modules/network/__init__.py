@@ -1,3 +1,5 @@
+#    Author: Alex Savatieiev (osavatieiev@mirantis.com; a.savex@gmail.com)
+#    Copyright 2019-2022 Mirantis, Inc.
 from cfg_checker.common import logger_cli
 from cfg_checker.common.settings import ENV_TYPE_SALT, ENV_TYPE_KUBE
 from cfg_checker.common.exception import CheckerException

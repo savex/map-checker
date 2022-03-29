@@ -1,3 +1,5 @@
+#    Author: Alex Savatieiev (osavatieiev@mirantis.com; a.savex@gmail.com)
+#    Copyright 2019-2022 Mirantis, Inc.
 import json
 import os
 import yaml
@@ -1422,3 +1424,6 @@ class KubeNodes(Nodes):
             logger_cli.error("ERROR: '{}' is not supported yet".format(typ))
             return None
         return [[i.metadata.namespace, i.metadata.name] for i in _items.items]
+
+    def get_logs_for_pod(self, podname, namespace):
+        return self.kube.get_pod_logs(podname, namespace)

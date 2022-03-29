@@ -1,4 +1,5 @@
-# author: Alex Savatieiev (osavatieiev@mirantis.com)
+#    Author: Alex Savatieiev (osavatieiev@mirantis.com; a.savex@gmail.com)
+#    Copyright 2019-2022 Mirantis, Inc.
 from gevent import monkey, pywsgi
 monkey.patch_all()
 import falcon # noqa E402

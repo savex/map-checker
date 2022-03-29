@@ -1,3 +1,5 @@
+#    Author: Alex Savatieiev (osavatieiev@mirantis.com; a.savex@gmail.com)
+#    Copyright 2019-2022 Mirantis, Inc.
 from cfg_checker.common import logger
 from cfg_checker.common.salt_utils import SaltRemote
 from cfg_checker.common.kube_utils import KubeRemote

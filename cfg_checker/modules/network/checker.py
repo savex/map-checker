@@ -1,3 +1,5 @@
+#    Author: Alex Savatieiev (osavatieiev@mirantis.com; a.savex@gmail.com)
+#    Copyright 2019-2022 Mirantis, Inc.
 from cfg_checker.common import logger_cli
 from cfg_checker.modules.network.mapper import SaltNetworkMapper, \
     KubeNetworkMapper

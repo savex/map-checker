@@ -1,3 +1,5 @@
+#    Author: Alex Savatieiev (osavatieiev@mirantis.com; a.savex@gmail.com)
+#    Copyright 2019-2022 Mirantis, Inc.
 import glob
 import os
 
@@ -27,10 +29,10 @@ dependencies = [
 
 entry_points = {
     "console_scripts": [
-        "mcp-checker = cfg_checker.cfg_check:config_check_entrypoint",
-        "mcp-pkg = cfg_checker.cli.packages:entrypoint",
-        "mcp-net = cfg_checker.cli.network:entrypoint",
-        "cmp-reclass = cfg_checker.cli.reclass:entrypoint",
+        "mos-checker = cfg_checker.cfg_check:config_check_entrypoint",
+        "chk-pkg = cfg_checker.cli.packages:entrypoint",
+        "chk-net = cfg_checker.cli.network:entrypoint",
+        "chk-reclass = cfg_checker.cli.reclass:entrypoint",
         "checker-agent = cfg_checker.agent.cfg_agent:entrypoint"
     ]
 }
@@ -38,7 +40,7 @@ entry_points = {
 
 setup(
     name="mcp-checker",
-    version="0.68",
+    version="0.7",
     author="Alex Savatieiev",
     author_email="osavatieiev@mirantis.com",
     classifiers=[
