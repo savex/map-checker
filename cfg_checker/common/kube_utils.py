@@ -446,7 +446,7 @@ class KubeRemote(KubeApi):
         _error = _pod_stream.read_stderr()
         if _error:
             # copy error to output
-            logger_cli.warning(
+            logger.warning(
                 "WARNING: cmd of '{}' returned error:\n{}\n".format(
                     " ".join(cmd),
                     _error

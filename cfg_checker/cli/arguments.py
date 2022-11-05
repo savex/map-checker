@@ -75,3 +75,10 @@ def add_global_arguments(parser):
         metavar='skip_nodes_file', default=None,
         help="Filename with nodes to skip. Note: use fqdn node names."
     )
+
+    parser.add_argument(
+        '--force-node-network',
+        metavar='force_node_network', default=None,
+        help="When creating node shell, use this network instead if internal"
+             "IP. Format: '10.10.10.'"
+    )

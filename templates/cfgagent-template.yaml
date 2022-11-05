@@ -1,3 +1,4 @@
+
 apiVersion: v1
 kind: Pod
 metadata:
@@ -7,6 +8,18 @@ metadata:
     name: cfgagent-xx
     app: cfgagent
 spec:
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+            - key: app
+              operator: In
+              values:
+              - cfgagent
+          topologyKey: kubernetes.io/hostname
   containers:
   - command:
     - checker-agent
@@ -23,3 +36,4 @@ spec:
   - name: cfgagent-pv
     persistentVolumeClaim:
       claimName: cfgagent-pvc-placeholder
+
