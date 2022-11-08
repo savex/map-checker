@@ -605,10 +605,18 @@
                     <td class="col_bench">
                         <div class="bench_run_group">
                             <div class="item bench">{{ j["read"]["bw_bytes"] | to_mb }}</div>
+                            {% if "percentile" in j["read"]["clat_ns"] %}
                             <div class="item bench">{{ "%0.2f" | format(j["read"]["lat_ns"]["mean"]|float / 1000) }} / {{ "%0.2f" | format(j["read"]["clat_ns"]["percentile"]["95.000000"]|float / 1000) }}</div>
+                            {% else %}
+                            <div class="item bench">{{ "%0.2f" | format(j["read"]["lat_ns"]["mean"]|float / 1000) }} / -</div>
+                            {% endif %}
                             <div class="item bench">{{ "%0.2f" | format(j["read"]["iops"]|float) }}</div>
                             <div class="item bench">{{ j["write"]["bw_bytes"] | to_mb }}</div>
+                            {% if "percentile" in j["write"]["clat_ns"] %}
                             <div class="item bench">{{ "%0.2f" | format(j["write"]["lat_ns"]["mean"]|float / 1000) }} / {{ "%0.2f" | format(j["write"]["clat_ns"]["percentile"]["95.000000"]|float / 1000) }}</div>
+                            {% else %}
+                            <div class="item bench">{{ "%0.2f" | format(j["write"]["lat_ns"]["mean"]|float / 1000) }} / -</div>
+                            {% endif %}
                             <div class="item bench">{{ "%0.2f" | format(j["write"]["iops"]|float) }}</div>
                         </div>
                     </td>

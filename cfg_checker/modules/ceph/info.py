@@ -79,8 +79,9 @@ class CephInfo(object):
                 continue
             else:
                 # TODO: Consider filtering out or prepare data for the table
-                _osd = _d.pop("osd_name")
-                _node_name = _d.pop("node_name")
+                _osd = _d.pop("osd_name") if "osd_name" in _d else "unknown"
+                _node_name = _d.pop("node_name") \
+                    if "node_name" in _d else "unknown"
                 # Additional check for empty data
                 if not _d:
                     self.ceph_info['ceph_health']['latest'][_n] = {}
