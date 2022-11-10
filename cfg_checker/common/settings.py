@@ -416,6 +416,7 @@ class CheckerConfiguration(object):
         self.debug = args.debug
         self.insecure = args.insecure
         self.force_no_key = args.force_no_key
+        self.force_node_network = args.force_node_network
         # Make sure we running on Python 3
         if sys.version_info[0] < 3 and sys.version_info[1] < 5:
             logger_cli.error("# ERROR: Python 3.5+ is required")
