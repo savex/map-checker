@@ -6,15 +6,15 @@ after the deployment using number of routines to create reports
 Base level tool is built in a way that it can be updated with 'modules' that do specific things and accept own parameters. Each module is dynamically loaded and initialized with own argument parser.
 Agent entrypoint is built separately with somewhat plugable arch in mind and has lightweight and fast falcon framework under the hood.
 
-`agent` - Agent with webserver and REST API
-`cfg_check.py` - Main entrypoint
-`cli` - Main cli parser and subbordinate module entrypoints
-`clients` - Client initialization routines
-`common` - Utils used in the project
-`helpers` - API Interfaces to various utils
-`modules` - Main module structure. Each module should have 'init_parser' function in __init__.py. Functions that starts with 'do_' are mapped as subcommands of a module.
-`nodes.py` - Virtualized Classed to work with Salt and K8s using same set of functions
-`reports` - Classes to create reports
+- `agent` - Agent with webserver and REST API
+- `cfg_check.py` - Main entrypoint
+- `cli` - Main cli parser and subbordinate module entrypoints
+- `clients` - Client initialization routines
+- `common` - Utils used in the project
+- `helpers` - API Interfaces to various utils
+- `modules` - Main module structure. Each module should have 'init_parser' function in __init__.py. Functions that starts with 'do_' are mapped as subcommands of a module.
+- `nodes.py` - Virtualized Classed to work with Salt and K8s using same set of functions
+- `reports` - Classes to create reports
 
 # Background.
 Many of our deployments comes with the monitoring solutions, but none of them keeps track of the package versions that is included in release.
