@@ -65,5 +65,10 @@ You can also create your env file to connect to env
  - if node listing fails, execute `salt-key` on master 
    and create an `etc/nodes.list` file with minions list
 
+# Credits
+- Dict merger, thanks to [vincent](http://stackoverflow.com/questions/20656135/python-deep-merge-dictionary-data)
+- Nested attribute [getters](https://stackoverflow.com/questions/31174295/getattr-and-setattr-on-nested-subobjects-chained-properties) that using [wonder's](https://stackoverflow.com/questions/31174295/getattr-and-setattr-on-nested-objects/31174427?noredirect=1#comment86638618_31174427) beautiful simplification
+- FBosler [retry decorators](https://gist.github.com/FBosler/be10229aba491a8c912e3a1543bbc74e)
+- Own Python implementation of [apt's debversion](https://github.com/chaos/apt/blob/master/apt/apt-pkg/deb/debversion.cc#L42) routine originally written in C++
 
 Cheers!
