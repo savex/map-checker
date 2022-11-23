@@ -2,6 +2,20 @@
 This checker tool is used to verify and validate MCC/MOS cloud product made by Mirantis Inc.
 after the deployment using number of routines to create reports
 
+# Structure
+Base level tool is built in a way that it can be updated with 'modules' that do specific things and accept own parameters. Each module is dynamically loaded and initialized with own argument parser.
+Agent entrypoint is built separately with somewhat plugable arch in mind and has lightweight and fast falcon framework under the hood.
+
+`agent` - Agent with webserver and REST API
+`cfg_check.py` - Main entrypoint
+`cli` - Main cli parser and subbordinate module entrypoints
+`clients` - Client initialization routines
+`common` - Utils used in the project
+`helpers` - API Interfaces to various utils
+`modules` - Main module structure. Each module should have 'init_parser' function in __init__.py. Functions that starts with 'do_' are mapped as subcommands of a module.
+`nodes.py` - Virtualized Classed to work with Salt and K8s using same set of functions
+`reports` - Classes to create reports
+
 # Background.
 Many of our deployments comes with the monitoring solutions, but none of them keeps track of the package versions that is included in release.
 And it is very important to have proper package versions. That is critical for cloud stability.
@@ -18,8 +32,8 @@ Main use cases for the mos-checker is:
 - Generate network check against running nodes to collect IPs, mach them into subnets and check MTUs in Runtime (ip a) vs reclass configuration
 - MOS Networks got checked for simple matching configuration accross nodes
 - Salt: Compare two reclass models recursively (folder1 vs folder2) and generate differences report.
-- K8s: Collect info from and benchmark Ceph service installed on the cloud
-- K8s: 
+- K8s: Collect info from ceph service 
+- K8s: Run synced benchmark against Ceph service installed on the cloud using multiple remotely controlled agents deployed in the cloud as pods
 
 # Installation
 It is pretty simple: 
