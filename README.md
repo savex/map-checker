@@ -1,4 +1,4 @@
-# mos-checker
+# map-checker
 This checker tool is used to verify and validate MCC/MOS cloud product made by Mirantis Inc.
 after the deployment using number of routines to create reports
 
@@ -27,7 +27,7 @@ So, this tool here that can do some checks on the cloud that will be handy for:
 - ProdCare engineers that is supporting client environments
 - Support team
 
-Main use cases for the mos-checker is:
+Main use cases for the map-checker is:
 - Generate a package versions report that will show which package versions must be payed attention on: Installed vs Candidates vs Release Notes. This will really help on understanding if some node has some strangely versioned package
 - Generate network check against running nodes to collect IPs, mach them into subnets and check MTUs in Runtime (ip a) vs reclass configuration
 - MOS Networks got checked for simple matching configuration accross nodes
@@ -39,8 +39,8 @@ Main use cases for the mos-checker is:
 It is pretty simple: 
 - deploy on cfg node, using root creds, on /root/
 ```bash
-git clone https://github.com/savex/mos-checker.git
-cd mos-checker
+git clone https://github.com/savex/map-checker.git
+cd map-checker
 virtualenv .cfgcheck
 source .cfgcheck/bin/activate
 pip install -r requirements.txt
@@ -48,12 +48,14 @@ pip install -r requirements.txt
 - you can check your local.env file for parameters (no need to update for running on cfg node)
 
 # Running
+The command is `mos-checker`, the tool's earlier name.
+
 - Packages report (HTML): `mos-checker packages report --html __packages_html_filename.html__`
 - Packages report (CSV): `mos-checker packages report --csv __packages_csv_filename.csv__`
 - Network check (CLI output): `mos-checker network check`
 - Network check (HTML report): `mos-checker network report --html __network_html_filename.html__`
-- List folders that can be used for Reclass Compare: `mcp-checker reclass list -p __models_path__`
-- Compare two Reclass models (file and parameter wise): `mcp-checker reclass diff --model1 __model1_path__ --model2 __model2_path__ --html __reclass_html_filename.html__`
+- List folders that can be used for Reclass Compare: `mos-checker reclass list -p __models_path__`
+- Compare two Reclass models (file and parameter wise): `mos-checker reclass diff --model1 __model1_path__ --model2 __model2_path__ --html __reclass_html_filename.html__`
 - etc...
 
 # External cloud
@@ -70,5 +72,8 @@ You can also create your env file to connect to env
 - Nested attribute [getters](https://stackoverflow.com/questions/31174295/getattr-and-setattr-on-nested-subobjects-chained-properties) that using [wonder's](https://stackoverflow.com/questions/31174295/getattr-and-setattr-on-nested-objects/31174427?noredirect=1#comment86638618_31174427) beautiful simplification
 - FBosler [retry decorators](https://gist.github.com/FBosler/be10229aba491a8c912e3a1543bbc74e)
 - Own Python implementation of [apt's debversion](https://github.com/chaos/apt/blob/master/apt/apt-pkg/deb/debversion.cc#L42) routine originally written in C++
+
+# License
+GPL-3.0, see [LICENSE](LICENSE).
 
 Cheers!

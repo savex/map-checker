@@ -59,7 +59,7 @@ setup(
     zip_safe=False,
     install_requires=dependencies,
     data_files=DATA,
-    license="Apache Licence, version 2",
+    license="GPL-3.0",
     description="MCP/MCC/MOS Checker tool. "
                 "For use only on Mirantis product deployments",
     long_description=README
